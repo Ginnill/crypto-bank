@@ -46,4 +46,12 @@
     .scroll-style {
         @apply overflow-y-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-neutral-800 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-gray-300
     }
+
+    .filter-history {
+        @apply bg-transparent border border-neutral-600 rounded-full hover:bg-neutral-300 hover:text-black px-5 py-1 text-[16px] font-normal text-white;
+    }
+
+    .active-filter {
+        @apply bg-neutral-300 text-black;
+    }
 }

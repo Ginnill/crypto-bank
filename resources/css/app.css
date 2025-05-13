@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+@layer base {
+    :root {
+        @apply scheme-dark;
+    }
+
+    input:not(input[type="checkbox"]),
+    select {
+        @apply bg-transparent border border-neutral-600 text-neutral-400 py-3 px-5 rounded-2xl w-full;
+    }
+
+    select {
+        background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAQCAYAAAAMJL+VAAAABGdBTUEAALGPC/xhBQAAAQtJREFUOBG1lEEOgjAQRalbGj2OG9caOACn4ALGtfEuHACiazceR1PWOH/CNA3aMiTaBDpt/7zPdBKy7M/DCL9pGkvxxVp7KsvyJftL5rZt1865M+Ucq6pyyF3hNcI7Cuu+728QYn/JQA5yKaempxuZmQngOwEaYx55nu+1lQh8GIatMGi+01NwBcEmhxBqK4nAPZJ78K0KKFAJmR3oPp8+Iwgob0Oa6+TLoeCvRx+mTUYf/FVBGTPRwDkfLxnaSrRwcH0FWhNOmrkWYbE2XEicqgSa1J0LQ+aPCuQgZiLnwewbGuz5MGoAhcIkCQcjaTBjMgtXGURMVHC1wcQEy0J+Zlj8bKAnY1/UzDe2dbAVqfXn6wAAAABJRU5ErkJggg==');
+        background-size: 0.7rem;
+        background-position: right 0.7rem center;
+        @apply bg-no-repeat appearance-none;
+    }
+
+    button:not(.clean),
+    input[type="submit"],
+    .button-style {
+        @apply bg-white cursor-pointer py-3 px-5 text-xl font-bold text-gray-400 rounded-full transition-colors hover:bg-green-600 hover:text-white;
+    }
+
+    /* :is(h1, h2, h3, h4, h5, h6, p, span, label, li, strong, em, blockquote) {
+        @apply text-white;
+    } */
+}
+
+@layer components {
+    .box-cripto-tools {
+        @apply grid justify-center text-center gap-3;
+
+        .cripto-tools {
+            @apply grid mx-auto content-center justify-center border-2 border-neutral-700 rounded-full w-[70px] h-[70px] text-xl transition-all p-5 text-center;
+        }
+
+        &:hover {
+            .cripto-tools {
+                @apply bg-gray-50 text-black;
+            }
+        }
+    }
+
+    .scroll-style {
+        @apply overflow-y-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-neutral-800 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-gray-300
+    }
+}

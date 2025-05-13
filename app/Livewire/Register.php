@@ -1,0 +1,63 @@
+<?php
+
+namespace App\Livewire;
+
+use App\Models\User;
+use Illuminate\Auth\Events\Registered;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Session;
+use Livewire\Component;
+
+class Register extends Component
+{
+
+    public $name, $email, $password, $password_confirmation, $terms, $message;
+
+    public function register()
+    {
+        $this->validate([
+            'name' => 'required|string|max:100',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|confirmed|min:6',
+            'terms' => 'accepted',
+        ]);
+
+        if ($this->name == '' || $this->email == '' || $this->password == '' || $this->password_confirmation == '' || $this->terms == '') {
+            $this->message = '';
+            return;
+        }
+
+        if ($this->password !== $this->password_confirmation) {
+            $this->message = 'Passwords do not match.';
+            return;
+        }
+
+        try {
+            $user = User::create([
+                'name' => $this->name,
+                'email' => $this->email,
+                'password' => Hash::make($this->password),
+                'terms' => true,
+            ]);
+
+            event(new Registered($user));
+
+            Auth::login($user);
+            Session::flash('message', 'Email Verification Link Sent!');
+            return redirect()->route('verification.notice');
+
+            if (Auth::user()->hasVerifiedEmail()) {
+                return redirect()->route('login')->with('message', 'Account created successfully! Please login.');
+            }
+        } catch (\Throwable $e) {
+            $this->message = 'Erro ao registrar usuário.';
+            logger()->error('Erro no cadastro: ' . $e->getMessage());
+        }
+    }
+
+    public function render()
+    {
+        return view('livewire.register');
+    }
+}

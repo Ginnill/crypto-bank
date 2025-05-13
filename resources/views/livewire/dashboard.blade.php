@@ -1,0 +1,168 @@
+<main>
+    <div class="container flex gap-10 flex-wrap items-center max-md:flex-col mx-auto py-5 md:py-10 px-5">
+        {{-- Cripto Balance --}}
+        <div>
+            <h1 class="max-md:text-center text-4xl font-bold mb-5 hidden md:block">Dashboard</h1>
+            <div class="grid gap-3 max-md:text-center">
+                <p class="max-md:text-xl">Total Value (USD)</p>
+                <p class="text-3xl md:text-3xl lg:text-5xl font-bold">$ {{ $totalBalance ?? 0 }}</p>
+            </div>
+        </div>
+
+        {{-- Cripto Utilities --}}
+        <div class="grid grid-cols-3 md:grid-cols-5 w-full md:w-[550px] gap-5 bg-neutral-800/50 p-7 rounded-3xl">
+            <a wire:navigate href="{{ route('deposit') }}" class="box-cripto-tools">
+                <span class="cripto-tools border-white">+</span>
+                Deposit
+            </a>
+            <a wire:navigate href="{{ route('withdraw') }}" class="box-cripto-tools">
+                <span class="cripto-tools">-</span>
+                Withdraw
+            </a>
+            <a wire:navigate href="{{ route('deposit') }}" class="box-cripto-tools">
+                <span class="cripto-tools">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-wallet2" viewBox="0 0 16 16">
+                        <path
+                            d="M12.136.326A1.5 1.5 0 0 1 14 1.78V3h.5A1.5 1.5 0 0 1 16 4.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 13.5v-9a1.5 1.5 0 0 1 1.432-1.499zM5.562 3H13V1.78a.5.5 0 0 0-.621-.484zM1.5 4a.5.5 0 0 0-.5.5v9a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 0-.5-.5z" />
+                    </svg>
+                </span>
+                Wallet
+            </a>
+            <a wire:navigate href="/moedas" class="box-cripto-tools">
+                <span class="cripto-tools">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-toggles" viewBox="0 0 16 16">
+                        <path
+                            d="M4.5 9a3.5 3.5 0 1 0 0 7h7a3.5 3.5 0 1 0 0-7zm7 6a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5m-7-14a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5m2.45 0A3.5 3.5 0 0 1 8 3.5 3.5 3.5 0 0 1 6.95 6h4.55a2.5 2.5 0 0 0 0-5zM4.5 0h7a3.5 3.5 0 1 1 0 7h-7a3.5 3.5 0 1 1 0-7" />
+                    </svg>
+                </span>
+                Converter
+            </a>
+            <a wire:navigate href="/moedas" class="box-cripto-tools">
+                <span class="cripto-tools">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-three-dots" viewBox="0 0 16 16">
+                        <path
+                            d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3" />
+                    </svg>
+                </span>
+                Mais
+            </a>
+        </div>
+
+        {{-- Cripto Verification --}}
+        <div id="verification">
+            <div class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="red"
+                    class="bi bi-exclamation-circle" viewBox="0 0 16 16">
+                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                    <path
+                        d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z" />
+                </svg>
+                <div>
+                    <h2 class="text-xl font-bold">Verifique sua conta</h2>
+                    <p class="text-neutral-400 text-sm">Aumente o seu limite hoje!</p>
+                </div>
+            </div>
+            <a href="/verificacao" class="button-style block mt-3 py-2 text-center">Verificar</a>
+        </div>
+
+        {{-- Cripto Coin Balance --}}
+        <section class="w-full grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mt-5">
+            @foreach ($coinBalance as $coin)
+                <div class="grid gap-2 border-2 border-neutral-700 py-5 px-7 rounded-3xl">
+                    <h2 class="text-xl font-medium">$ {{ $coin['coin'] ?? 'N/A' }}</h2>
+                    <p class="text-2xl md:text-3xl lg:text-3xl font-bold">{{ $coin['balance'] ?? 0 }}</p>
+                    <p class="text-neutral-400 text-sm">={{ $coin['balance'] ?? 0 }} USD</p>
+                </div>
+            @endforeach
+        </section>
+
+        <section class="flex max-lg:flex-wrap items-end gap-5 mt-5 w-full">
+            {{-- Cripto Transactions --}}
+            <div class="lg:basis-1/2 w-full">
+                <h2 class="text-xl basis-full font-medium mb-3">Ultimas transações</h2>
+                <div class="p-5 border-2 border-neutral-700 rounded-3xl">
+                    <div
+                        class="grid gap-5 scroll-style max-h-[140px] pr-5">
+                        @foreach ($transactions as $transaction)
+                            @if ($transaction['transaction_type'] == 'credit')
+                                <div class="flex justify-between gap-3">
+                                    <div class="flex flex-3/4 gap-3">
+                                        <p
+                                            class="grid content-center justify-center bg-green-500/30 w-[40px] h-[40px] rounded-full">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-box-arrow-down" viewBox="0 0 16 16">
+                                                <path fill-rule="evenodd"
+                                                    d="M3.5 10a.5.5 0 0 1-.5-.5v-8a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 0 0 1h2A1.5 1.5 0 0 0 14 9.5v-8A1.5 1.5 0 0 0 12.5 0h-9A1.5 1.5 0 0 0 2 1.5v8A1.5 1.5 0 0 0 3.5 11h2a.5.5 0 0 0 0-1z" />
+                                                <path fill-rule="evenodd"
+                                                    d="M7.646 15.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 14.293V5.5a.5.5 0 0 0-1 0v8.793l-2.146-2.147a.5.5 0 0 0-.708.708z" />
+                                            </svg>
+                                        </p>
+                                        <p class="text-neutral-400 text-sm grid">
+                                            <span class="text-white font-bold text-sm">Deposit</span>
+                                            <span class="text-neutral-400 text-sm">$ {{ $transaction['amount'] ?? 0 }}</span>
+                                            <span class="text-neutral-400 text-xs">{{ $transaction['coin'] ?? 'N/A' }}</span>
+                                        </p>
+                                    </div>
+                                    <p class="text-neutral-400 text-right">{{ $transaction['updated_at'] ?? 'N/A' }}</p>
+                                </div>
+                            @else
+                                <div class="flex justify-between gap-3">
+                                    <div class="flex flex-3/4 gap-3">
+                                        <p
+                                            class="grid content-center justify-center bg-red-500/30 w-[40px] h-[40px] rounded-full">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-box-arrow-up" viewBox="0 0 16 16">
+                                                <path fill-rule="evenodd"
+                                                    d="M3.5 6a.5.5 0 0 0-.5.5v8a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5v-8a.5.5 0 0 0-.5-.5h-2a.5.5 0 0 1 0-1h2A1.5 1.5 0 0 1 14 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 14.5v-8A1.5 1.5 0 0 1 3.5 5h2a.5.5 0 0 1 0 1z" />
+                                                <path fill-rule="evenodd"
+                                                    d="M7.646.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 1.707V10.5a.5.5 0 0 1-1 0V1.707L5.354 3.854a.5.5 0 1 1-.708-.708z" />
+                                            </svg>
+                                        </p>
+                                        <p class="text-neutral-400 text-sm grid">
+                                            <span class="text-white font-bold text-sm">Withdwaw</span>
+                                            <span class="text-neutral-400 text-sm">$
+                                                {{ $transaction['amount'] ?? 0 }}</span>
+                                            <span class="text-neutral-400 text-xs">{{ $transaction['coin'] ?? 'N/A' }}</span>
+                                        </p>
+                                    </div>
+                                    <p class="text-neutral-400 text-right">{{ $transaction['updated_at'] ?? 'N/A' }}</p>
+                                </div>
+                            @endif
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+
+            {{-- Crypto Card --}}
+            <div
+                class="grid gap-2 max-lg:w-full max-lg:mt-10 max-lg:p-10 max-lg:bg-neutral-800/50 max-lg:rounded-2xl max-lg:border max-lg:border-neutral-700">
+                <div class="grid lg:grid-cols-2 gap-5 mt-2">
+                    <img src="https://a.storyblok.com/f/114280/663x423/d287d584f5/cartao_neon.png" alt="Crypto Card"
+                        class="w-full h-[200px] object-contain mx-auto rounded-2xl">
+                    <div
+                        class="grid self-center text-center max-lg:w-full justify-center lg:justify-between gap-3 lg:gap-7">
+                        <p
+                            class="text-neutral-400 text-sm grid max-lg:flex max-lg:gap-3 max-lg:items-center max-lg:justify-center">
+                            <span class="text-white text-left font-bold text-lg">Sofy Bank</span>
+                            <span class="text-white text-left">Credit Card</span>
+                        </p>
+                        <p class="text-neutral-400 text-sm grid">
+                            <span class="text-neutral-100 text-left text-2xl">1234 5678 9012 3456</span>
+                        </p>
+                        <div class="flex justify-between gap-3">
+                            <p class="text-neutral-400 text-sm grid">
+                                <span class="text-neutral-400 text-left font-bold">12/25</span>
+                                <span class="text-white text-left font-bold">Fulana Tropeira de Tal</span>
+                            </p>
+                            <img src="https://brand.mastercard.com/content/dam/mccom/brandcenter/thumbnails/mastercard_vrt_pos_92px_2x.png"
+                                alt="Visa" class="w-[50px] h-[50px] object-cover grayscale invert">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>

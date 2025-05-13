@@ -4,7 +4,6 @@ namespace App\Livewire;
 
 use Livewire\Component;
 use Livewire\WithPagination;
-use Livewire\Attributes\Lazy;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Number;
 
@@ -12,7 +11,12 @@ class Transaction extends Component
 {
     use WithPagination;
 
-    public $type = '', $date = '', $all = true;
+    public $type = '', $date = '', $all = true, $count = 10, $totalBalance = 0;
+
+    public function mount()
+    {
+        $this->totalBalance = Number::format(Auth::user()->totalBalance->balance ?? 0, precision: 2, locale: 'pt_br');
+    }
 
     public function updateType($type)
     {
@@ -46,8 +50,13 @@ class Transaction extends Component
     {
         return Number::format($value, precision: 2, locale: 'pt-br');
     }
-    
-    #[Lazy]
+
+    public function updateCount($count)
+    {
+        $this->count += $count;
+        // $this->resetPage();
+    }
+
     public function render()
     {
         $transactions =
@@ -56,7 +65,7 @@ class Transaction extends Component
             ->when($this->type, fn($q) => $q->where('transaction_type', $this->type))
             ->when($this->date === 'week', fn($q) => $q->where('updated_at', '>=', now()->subWeek()))
             ->when($this->date === 'month', fn($q) => $q->where('updated_at', '>=', now()->subMonth()))
-            ->paginate(10);
+            ->paginate($this->count);
 
         return view('livewire.transaction', ['transactions' => $transactions]);
     }

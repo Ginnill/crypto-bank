@@ -1,5 +1,5 @@
 <section class="container mx-auto h-full px-5">
-    <h2 class="font-bold text-center text-5xl mb-5">$ 500,00</h2>
+    <h2 class="font-bold text-center text-5xl mb-5">$ {{ $totalBalance }}</h2>
 
     @if ($transactions->isNotEmpty())
         <p class="text-center mb-5 text-neutral-500 italic text-sm">You can filter by both Date and Type simultaneously
@@ -33,7 +33,7 @@
         </div>
     @endif
     <div class="rounded-2xl border p-5 dark:border-neutral-700 lg:p-6">
-        <div class="grid gap-5 overflow-y-scroll pr-7 max-h-[750px]">
+        <div class="grid gap-5 pr-7">
             @forelse ($transactions as $transaction)
                 @if ($transaction['transaction_type'] == 'credit')
                     <div
@@ -57,7 +57,9 @@
                             </p>
                         </div>
                         <p class="text-neutral-400 text-right">
-                            {{ $transaction['updated_at']->format('H:m') ?? 'N/A' }}
+                            <span class="text-neutral-300">{{ $transaction['updated_at']->format('d M y') ?? 'N/A' }}</span>
+                            <br>
+                            <span class="text-neutral-500">{{ $transaction['updated_at']->format('H:m') ?? 'N/A' }}</span>
                         </p>
                     </div>
                 @else
@@ -80,7 +82,10 @@
                                 <span class="text-neutral-400 text-xs">{{ $transaction['coin'] ?? 'N/A' }}</span>
                             </p>
                         </div>
-                        <p class="text-neutral-400 text-right">{{ $transaction['updated_at']->format('H:m') ?? 'N/A' }}
+                        <p class="text-neutral-400 text-right">
+                            <span class="text-neutral-300">{{ $transaction['updated_at']->format('d M y') ?? 'N/A' }}</span>
+                            <br>
+                            <span class="text-neutral-500">{{ $transaction['updated_at']->format('H:m') ?? 'N/A' }}</span>
                         </p>
                     </div>
                 @endif
@@ -90,8 +95,18 @@
                 </div>
             @endforelse
 
-            @if (!$transactions->isEmpty())
-                {{ $transactions->links() }}
+            @if (!$transactions->isEmpty() && $transactions->hasMorePages())
+                <button
+                    class="bg-green-600 flex gap-3 items-center text-white max-w-[300px] mx-auto my-5 py-3 px-10 text-lg font-normal hover:bg-green-700"
+                    wire:click='updateCount(10)' wire:target='updateCount'>Load more
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                        wire:loading.class.remove="hidden" fill="currentColor"
+                        class="bi bi-arrow-clockwise animate-spin hidden" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z" />
+                        <path
+                            d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466" />
+                    </svg>
+                </button>
             @endif
         </div>
     </div>

@@ -7,7 +7,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Number;
 use Livewire\Attributes\Lazy;
 
-#[Lazy]
 class Dashboard extends Component
 {
 
@@ -16,7 +15,7 @@ class Dashboard extends Component
     public function mount()
     {
         // Total Balance
-        $this->totalBalance = Number::format(Auth::user()->totalBalance->balance ?? 0, precision: 2, locale: 'pt_br');
+        $this->totalBalance = Number::format(Auth::user()->totalBalance->balance, precision: 2, locale: 'pt_br') ?? 0;
 
         // Coin Balance
         $this->coinBalance = Auth::user()->coinBalance->map(function ($coin) {

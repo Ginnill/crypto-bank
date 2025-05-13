@@ -15,7 +15,7 @@ class Dashboard extends Component
     public function mount()
     {
         // Total Balance
-        $this->totalBalance = Number::format(Auth::user()->totalBalance->balance, precision: 2, locale: 'pt_br') ?? 0;
+        $this->totalBalance = Number::format(Auth::user()->totalBalance->balance ?? 0, precision: 2, locale: 'pt_br');
 
         // Coin Balance
         $this->coinBalance = Auth::user()->coinBalance->map(function ($coin) {

@@ -5,7 +5,7 @@
             <h1 class="max-md:text-center text-4xl font-bold mb-5 hidden md:block">Dashboard</h1>
             <div class="grid gap-3 max-md:text-center">
                 <p class="max-md:text-xl">Total Value (USD)</p>
-                <p class="text-3xl md:text-3xl lg:text-5xl font-bold">$ {{ $totalBalance ?? 0 }}</p>
+                <p class="text-3xl md:text-3xl lg:text-4xl xl:text-5xl font-bold">$ {{ $totalBalance ?? 0 }}</p>
             </div>
         </div>
 
@@ -39,15 +39,18 @@
                 </span>
                 Converter
             </a>
-            <a wire:navigate href="/moedas" class="box-cripto-tools">
+            <a wire:navigate href="{{ route('transactions') }}" class="box-cripto-tools">
                 <span class="cripto-tools">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                        class="bi bi-three-dots" viewBox="0 0 16 16">
+                        class="bi bi-clock-history" viewBox="0 0 16 16">
                         <path
-                            d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3" />
+                            d="M8.515 1.019A7 7 0 0 0 8 1V0a8 8 0 0 1 .589.022zm2.004.45a7 7 0 0 0-.985-.299l.219-.976q.576.129 1.126.342zm1.37.71a7 7 0 0 0-.439-.27l.493-.87a8 8 0 0 1 .979.654l-.615.789a7 7 0 0 0-.418-.302zm1.834 1.79a7 7 0 0 0-.653-.796l.724-.69q.406.429.747.91zm.744 1.352a7 7 0 0 0-.214-.468l.893-.45a8 8 0 0 1 .45 1.088l-.95.313a7 7 0 0 0-.179-.483m.53 2.507a7 7 0 0 0-.1-1.025l.985-.17q.1.58.116 1.17zm-.131 1.538q.05-.254.081-.51l.993.123a8 8 0 0 1-.23 1.155l-.964-.267q.069-.247.12-.501m-.952 2.379q.276-.436.486-.908l.914.405q-.24.54-.555 1.038zm-.964 1.205q.183-.183.35-.378l.758.653a8 8 0 0 1-.401.432z" />
+                        <path d="M8 1a7 7 0 1 0 4.95 11.95l.707.707A8.001 8.001 0 1 1 8 0z" />
+                        <path
+                            d="M7.5 3a.5.5 0 0 1 .5.5v5.21l3.248 1.856a.5.5 0 0 1-.496.868l-3.5-2A.5.5 0 0 1 7 9V3.5a.5.5 0 0 1 .5-.5" />
                     </svg>
                 </span>
-                Mais
+                History
             </a>
         </div>
 
@@ -61,32 +64,39 @@
                         d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z" />
                 </svg>
                 <div>
-                    <h2 class="text-xl font-bold">Verifique sua conta</h2>
-                    <p class="text-neutral-400 text-sm">Aumente o seu limite hoje!</p>
+                    <h2 class="text-xl font-bold">Verify Account</h2>
+                    <p class="text-neutral-400 text-sm">Increase your limit today!</p>
                 </div>
             </div>
-            <a href="/verificacao" class="button-style block mt-3 py-2 text-center">Verificar</a>
+            <a href="/verificacao" class="button-style block mt-3 py-2 text-center">Verify</a>
         </div>
 
         {{-- Cripto Coin Balance --}}
         <section class="w-full grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mt-5">
-            @foreach ($coinBalance as $coin)
+            @forelse ($coinBalance as $coin)
                 <div class="grid gap-2 border-2 border-neutral-700 py-5 px-7 rounded-3xl">
                     <h2 class="text-xl font-medium">$ {{ $coin['coin'] ?? 'N/A' }}</h2>
                     <p class="text-2xl md:text-3xl lg:text-3xl font-bold">{{ $coin['balance'] ?? 0 }}</p>
                     <p class="text-neutral-400 text-sm">={{ $coin['balance'] ?? 0 }} USD</p>
                 </div>
-            @endforeach
+            @empty
+                <div class="grid gap-2 border-2 border-neutral-700 py-5 px-7 rounded-3xl">
+                    <h2 class="text-xl font-medium">No Coins</h2>
+                    <p class="text-2xl md:text-3xl lg:text-3xl font-bold">0</p>
+                    <a wire:navigation href={{ route('coins') }}
+                        class="text-neutral-400 text-sm underline hover:text-green-600 transition">Click to create
+                        Wallet ></a>
+                </div>
+            @endforelse
         </section>
 
         <section class="flex max-lg:flex-wrap items-end gap-5 mt-5 w-full">
             {{-- Cripto Transactions --}}
             <div class="lg:basis-1/2 w-full">
-                <h2 class="text-xl basis-full font-medium mb-3">Ultimas transações</h2>
+                <h2 class="text-xl basis-full font-medium mb-3">Last Transactions</h2>
                 <div class="p-5 border-2 border-neutral-700 rounded-3xl">
-                    <div
-                        class="grid gap-5 scroll-style max-h-[140px] pr-5">
-                        @foreach ($transactions as $transaction)
+                    <div class="grid gap-5 scroll-style max-h-[140px] min-h-[140px] pr-5">
+                        @forelse ($transactions as $transaction)
                             @if ($transaction['transaction_type'] == 'credit')
                                 <div class="flex justify-between gap-3">
                                     <div class="flex flex-3/4 gap-3">
@@ -102,11 +112,14 @@
                                         </p>
                                         <p class="text-neutral-400 text-sm grid">
                                             <span class="text-white font-bold text-sm">Deposit</span>
-                                            <span class="text-neutral-400 text-sm">$ {{ $transaction['amount'] ?? 0 }}</span>
-                                            <span class="text-neutral-400 text-xs">{{ $transaction['coin'] ?? 'N/A' }}</span>
+                                            <span class="text-neutral-400 text-sm">$
+                                                {{ $transaction['amount'] ?? 0 }}</span>
+                                            <span
+                                                class="text-neutral-400 text-xs">{{ $transaction['coin'] ?? 'N/A' }}</span>
                                         </p>
                                     </div>
-                                    <p class="text-neutral-400 text-right">{{ $transaction['updated_at'] ?? 'N/A' }}</p>
+                                    <p class="text-neutral-400 text-right">{{ $transaction['updated_at'] ?? 'N/A' }}
+                                    </p>
                                 </div>
                             @else
                                 <div class="flex justify-between gap-3">
@@ -125,13 +138,17 @@
                                             <span class="text-white font-bold text-sm">Withdwaw</span>
                                             <span class="text-neutral-400 text-sm">$
                                                 {{ $transaction['amount'] ?? 0 }}</span>
-                                            <span class="text-neutral-400 text-xs">{{ $transaction['coin'] ?? 'N/A' }}</span>
+                                            <span
+                                                class="text-neutral-400 text-xs">{{ $transaction['coin'] ?? 'N/A' }}</span>
                                         </p>
                                     </div>
-                                    <p class="text-neutral-400 text-right">{{ $transaction['updated_at'] ?? 'N/A' }}</p>
+                                    <p class="text-neutral-400 text-right">{{ $transaction['updated_at'] ?? 'N/A' }}
+                                    </p>
                                 </div>
                             @endif
-                        @endforeach
+                        @empty
+                            <p class="m-auto text-lg text-neutral-600">No transactions</p>
+                        @endforelse
                     </div>
                 </div>
             </div>

@@ -1,4 +1,4 @@
-<a wire:click="logout" class="text-neutral-400 border-t border-t-neutral-700 pt-5 cursor-pointer flex gap-2 items-center px-4">
+<a wire:click="logout" class="text-neutral-400 border-t border-t-neutral-700 pt-5 hover:text-neutral-300 transition-colors cursor-pointer flex gap-2 items-center px-4">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-escape"
         viewBox="0 0 16 16">
         <path d="M8.538 1.02a.5.5 0 1 0-.076.998 6 6 0 1 1-6.445 6.444.5.5 0 0 0-.997.076A7 7 0 1 0 8.538 1.02" />

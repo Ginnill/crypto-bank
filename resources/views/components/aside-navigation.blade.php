@@ -14,7 +14,7 @@
         <nav class="flex flex-col gap-8 py-4 fixed mt-5">
             <a href="{{ route('dashboard') }}" wire:navigate
                 wire:current.exact="text-white border-l border-l-white font-bold"
-                class="text-neutral-400 flex gap-2 items-center px-4">
+                class="text-neutral-400 flex gap-2 hover:text-neutral-300 transition-colors items-center px-4">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                     class="bi bi-house-door" viewBox="0 0 16 16">
                     <path
@@ -24,7 +24,7 @@
             </a>
             <a href="{{ route('withdraw') }}" wire:navigate
                 wire:current.exact="text-white border-l border-l-white font-bold"
-                class="text-neutral-400 flex gap-2 items-center px-4">
+                class="text-neutral-400 flex gap-2 hover:text-neutral-300 transition-colors items-center px-4">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                     class="bi bi-box-arrow-up" viewBox="0 0 16 16">
                     <path fill-rule="evenodd"
@@ -36,7 +36,7 @@
             </a>
             <a href="{{ route('deposit') }}" wire:navigate
                 wire:current.exact="text-white border-l border-l-white font-bold"
-                class="text-neutral-400 flex gap-2 items-center px-4">
+                class="text-neutral-400 flex gap-2 hover:text-neutral-300 transition-colors items-center px-4">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                     class="bi bi-box-arrow-in-down" viewBox="0 0 16 16">
                     <path fill-rule="evenodd"
@@ -48,7 +48,7 @@
             </a>
             <a href="{{ route('coins') }}" wire:navigate
                 wire:current.exact="text-white border-l border-l-white font-bold"
-                class="text-neutral-400 flex gap-2 items-center px-4">
+                class="text-neutral-400 flex gap-2 hover:text-neutral-300 transition-colors items-center px-4">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                     class="bi bi-wallet2" viewBox="0 0 16 16">
                     <path
@@ -58,7 +58,7 @@
             </a>
             <a href="{{ route('swap') }}" wire:navigate
                 wire:current.exact="text-white border-l border-l-white font-bold"
-                class="text-neutral-400 flex gap-2 items-center px-4">
+                class="text-neutral-400 flex gap-2 hover:text-neutral-300 transition-colors items-center px-4">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                     class="bi bi-toggles" viewBox="0 0 16 16">
                     <path
@@ -68,7 +68,7 @@
             </a>
             <a href="{{ route('transactions') }}" wire:navigate
                 wire:current.exact="text-white border-l border-l-white font-bold"
-                class="text-neutral-400 flex gap-2 items-center px-4">
+                class="text-neutral-400 flex gap-2 hover:text-neutral-300 transition-colors items-center px-4">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                     class="bi bi-clock-history" viewBox="0 0 16 16">
                     <path
@@ -81,7 +81,7 @@
             </a>
             <a href="{{ route('profile') }}" wire:navigate
                 wire:current.exact="text-white border-l border-l-white font-bold"
-                class="text-neutral-400 flex gap-2 items-center px-4 mb-5">
+                class="text-neutral-400 flex gap-2 hover:text-neutral-300 transition-colors items-center px-4 mb-5">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                     class="bi bi-person" viewBox="0 0 16 16">
                     <path

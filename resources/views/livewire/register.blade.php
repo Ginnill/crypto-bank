@@ -6,28 +6,28 @@
                 <form wire:submit.prevent="register" class="flex flex-col gap-5">
                     <div class="">
                         <label for="name" class="block mb-3">Name</label>
-                        <input type="text" id="name" wire:model.defer="name" class="" required>
+                        <input type="text" id="name" wire:model="name" class="" required>
                         @error('name')
                             <span class="text-red-500 text-sm">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="">
                         <label for="email" class="block mb-3">Email</label>
-                        <input type="email" id="email" wire:model.defer="email" class="" required>
+                        <input type="email" id="email" wire:model="email" class="" required>
                         @error('email')
                             <span class="text-red-500 text-sm">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="">
                         <label for="password" class="block mb-3">Password</label>
-                        <input type="password" id="password" wire:model.defer="password" class="" required>
+                        <input type="password" id="password" wire:model="password" class="" required>
                         @error('password')
                             <span class="text-red-500 text-sm">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="">
                         <label for="password_confirmation" class="block mb-3">Confirm Password</label>
-                        <input type="password" id="password_confirmation" wire:model.defer="password_confirmation"
+                        <input type="password" id="password_confirmation" wire:model="password_confirmation"
                             class="" required>
                         @error('password_confirmation')
                             <span class="text-red-500 text-sm">{{ $message }}</span>
@@ -35,7 +35,7 @@
                     </div>
                     <div class="">
                         <label for="terms" class="flex flex-wrap items- gap-1">
-                            <input type="checkbox" id="terms" wire:model.defer="terms" class="mr-2" required>
+                            <input type="checkbox" id="terms" wire:model="terms" class="mr-2" required>
                             I agree to the
                             <a href="#" class="text-blue-500 hover:underline">terms and conditions</a>
                         </label>

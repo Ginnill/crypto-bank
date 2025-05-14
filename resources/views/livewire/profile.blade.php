@@ -7,10 +7,9 @@
         <div class="p-5 mb-6 border rounded-2xl dark:border-neutral-700 lg:p-6">
             <div class="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
                 <div class="flex flex-col items-center w-full gap-6 xl:flex-row">
-                    <div class="w-20 h-20 overflow-hidden border rounded-full dark:border-neutral-700">
-                        <img src="https://upload.wikimedia.org/wikipedia/pt/c/cd/The-catalyst-single-cover-500x500.png"
-                            alt="user">
-                    </div>
+                    <p class="w-20 h-20 text-white text-3xl flex items-center bg-neutral-600/40 justify-center border rounded-full dark:border-neutral-700">
+                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                    </p>
                     <div class="order-3 xl:order-2">
                         <h4 class="mb-2 text-lg font-semibold text-center dark:text-white/90 xl:text-left">
                             {{ $profile->name }}
@@ -183,7 +182,7 @@
     </div>
     <!-- Profile Info Modal -->
     <div @class([
-        'fixed inset-0 z-10 flex items-center justify-center bg-black/30',
+        'fixed inset-0 z-10 flex items-center justify-center bg-black/70',
         'hidden' => $modal === false,
     ])>
 
@@ -196,13 +195,13 @@
                     <label class="text-sm text-neutral-500">Name</label>
                     <input
                         class="hover:bg-neutral-800 hover:placeholder:text-neutral-300 hover:border-neutral-300 transition"
-                        type="text" value='{{ $profile->name ?? 'N/A' }}' {{ $disable == false ? 'disabled' : '' }}
-                        placeholder="Name" />
+                        type="text" {{ $disable == false ? 'disabled' : '' }} placeholder="Name"
+                        wire:model='name' />
                     <label class="text-sm text-neutral-500">Phone</label>
                     <input
                         class="hover:bg-neutral-800 hover:placeholder:text-neutral-300 hover:border-neutral-300 transition"
-                        type="text" value='{{ $profile->phone ?? 'N/A' }}'
-                        {{ $disable == false ? 'disabled' : '' }} placeholder="Phone" />
+                        type="text" {{ $disable == false ? 'disabled' : '' }} placeholder="Phone"
+                        wire:model='phone' />
                 </div>
 
                 <div class="flex gap-2 items-center justify-start pl-1 mb-5">
@@ -225,28 +224,28 @@
                     <label class="text-sm text-neutral-500">Country</label>
                     <input
                         class="hover:bg-neutral-800 hover:placeholder:text-neutral-300 hover:border-neutral-300 transition"
-                        type="text" placeholder="Country" value='{{ $profile->country ?? 'N/A' }}'
-                        {{ $disable == false ? 'disabled' : '' }} />
+                        type="text" placeholder="Country" {{ $disable == false ? 'disabled' : '' }}
+                        wire:model='country' />
                     <label class="text-sm text-neutral-500">State</label>
                     <input
                         class="hover:bg-neutral-800 hover:placeholder:text-neutral-300 hover:border-neutral-300 transition"
-                        type="text" placeholder="State" value='{{ $profile->state ?? 'N/A' }}'
-                        {{ $disable == false ? 'disabled' : '' }} />
+                        type="text" placeholder="State" {{ $disable == false ? 'disabled' : '' }}
+                        wire:model='state' />
                     <label class="text-sm text-neutral-500">City</label>
                     <input
                         class="hover:bg-neutral-800 hover:placeholder:text-neutral-300 hover:border-neutral-300 transition"
-                        type="text" placeholder="City" value='{{ $profile->city ?? 'N/A' }}'
-                        {{ $disable == false ? 'disabled' : '' }} />
+                        type="text" placeholder="City" {{ $disable == false ? 'disabled' : '' }}
+                        wire:model='city' />
                     <label class="text-sm text-neutral-500">Address</label>
                     <input
                         class="hover:bg-neutral-800 hover:placeholder:text-neutral-300 hover:border-neutral-300 transition"
-                        type="text" placeholder="Address" value='{{ $profile->address ?? 'N/A' }}'
-                        {{ $disable == false ? 'disabled' : '' }} />
+                        type="text" placeholder="Address" {{ $disable == false ? 'disabled' : '' }}
+                        wire:model='address' />
                     <label class="text-sm text-neutral-500">Postal Code</label>
                     <input
                         class="hover:bg-neutral-800 hover:placeholder:text-neutral-300 hover:border-neutral-300 transition"
-                        type="text" placeholder="Postal Code" value='{{ $profile->postal_code ?? 'N/A' }}'
-                        {{ $disable == false ? 'disabled' : '' }} />
+                        type="text" placeholder="Postal Code" {{ $disable == false ? 'disabled' : '' }}
+                        wire:model='postalCode' />
                 </div>
 
                 <div class="flex gap-2 items-center justify-start pl-1 mb-5">
@@ -261,8 +260,15 @@
                         type="button" wire:click='closeModal()' value="Cancel">
                 </div>
             @endif
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" wire:target='editProfile'
+                wire:loading.class.remove="hidden" fill="currentColor"
+                class="bi bi-arrow-clockwise animate-spin mx-auto mt-5 hidden" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z" />
+                <path
+                    d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466" />
+            </svg>
             @if (session('message'))
-                <p class="text-center py-3">{{ session('message') }}</p>
+                <p class="text-center mt-5 text-green-600">{{ session('message') }}</p>
             @endif
         </form>
     </div>

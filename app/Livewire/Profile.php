@@ -2,7 +2,7 @@
 
 namespace App\Livewire;
 
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use Livewire\Component;
@@ -10,10 +10,20 @@ use Livewire\Component;
 class Profile extends Component
 {
     public $profile, $modal = false, $profileModal = false, $addressModal = false, $disable = false;
+    public $name, $phone, $country, $state, $city, $address, $postalCode;
 
     function mount()
     {
         $this->profile = Auth::user();
+
+        // input values
+        $this->name = $this->profile->name;
+        $this->phone = $this->profile->phone;
+        $this->country = $this->profile->country;
+        $this->state = $this->profile->state;
+        $this->city = $this->profile->city;
+        $this->address = $this->profile->address;
+        $this->postalCode = $this->profile->postal_code;
     }
 
     public function openModal($result)
@@ -40,42 +50,38 @@ class Profile extends Component
         $this->profileModal = false;
     }
 
-    public function editProfile(Request $request)
+    public function editProfile()
     {
-        $request->validate([
-            'name' => 'nullable|string',
-            'phone' => 'nullable|string',
-            'country' => 'nullable|string',
-            'state' => 'nullable|string',
-            'city' => 'nullable|string',
-            'address' => 'nullable|string',
-            'postalCode' => 'nullable|string',
-        ]);
-
         $user = Auth::user();
 
-        // Captura os valores do request e remove os vazios
-        $data = array_filter($request->only(['name', 'phone']), fn($value) => !is_null($value) && $value !== '');
-
-        if (empty($data)) {
-            return back()->withErrors(['message' => 'Preencha pelo menos um campo.']);
+        if ($this->profileModal) {
+            $data = [
+                'name' => $this->name,
+                'phone' => $this->phone,
+            ];
         }
 
-        // Compara com os dados atuais do usuário
-        $changed = array_filter($data, function ($value, $key) use ($user) {
-            return $value !== $user->$key;
-        }, ARRAY_FILTER_USE_BOTH);
+        if ($this->addressModal) {
+            $data = [
+                'country' => $this->country,
+                'state' => $this->state,
+                'city' => $this->city,
+                'address' => $this->address,
+                'postalCode' => $this->postalCode,
+            ];
+        }
 
-        if (empty($changed)) {
-            Session::flash('message', 'Nenhuma alteração detectada.');
+        try {
+            DB::beginTransaction();
+            $user->update($data);
+            DB::commit();
+            Session::flash('message', 'Profile updated successfully.');
             return back();
+        } catch (\Throwable $th) {
+            info($th);
+            DB::rollBack();
+            Session::flash('error', 'An error occurred while updating the profile.');
         }
-
-        // Atualiza apenas o que mudou
-        $user->update($changed);
-
-        Session::flash('message', 'Perfil atualizado com sucesso.');
-        return back();
     }
 
     public function render()

@@ -2,7 +2,7 @@
     <div class="container mx-auto">
         <div class="flex justify-center items-center">
             <div class="w-full p-6">
-                <h2 class="text-3xl font-bold text-center mb-10 mx-auto">Realizar saque</h2>
+                <h2 class="text-5xl font-bold text-center mb-10 mx-auto">Withdraw</h2>
                 <form wire:submit.prevent="withdraw"
                     class="bg-neutral-700/30 shadow-md max-w-2xl mx-auto rounded-xl px-8 pt-6 pb-8">
                     <div class="mb-4 grid gap-3">

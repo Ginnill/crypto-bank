@@ -23,7 +23,7 @@ class Dashboard extends Component
                 'coin' => $coin->coin,
                 'balance' => Number::format($coin->balance, precision: 2, locale: 'pt_br'),
             ];
-        })->take(0)->toArray();
+        })->toArray();
 
         // Transactions
         $this->transactions = Auth::user()->transactions->where('status', '==', 'completed')->map(function ($transaction) {

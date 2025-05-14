@@ -13,30 +13,19 @@
                     </div>
                     <div class="order-3 xl:order-2">
                         <h4 class="mb-2 text-lg font-semibold text-center dark:text-white/90 xl:text-left">
-                            Musharof Chowdhury
+                            {{ $profile->name }}
                         </h4>
                         <div class="flex flex-col items-center gap-1 text-center xl:flex-row xl:gap-3 xl:text-left">
                             <p class="text-sm dark:text-gray-400">
-                                Team Manager
+                                {{ $profile->email }}
                             </p>
                             <div class="hidden h-3.5 w-px dark:bg-gray-700 xl:block"></div>
                             <p class="text-sm dark:text-gray-400">
-                                Arizona, United States.
+                                {{ $profile->country ?? '--' }}, {{ $profile->city ?? '--' }}
                             </p>
                         </div>
                     </div>
                 </div>
-
-                <button @click="isProfileInfoModal = true"
-                    class="clean flex w-full items-center justify-center gap-2 rounded-full border px-4 py-3 text-sm font-medium dark:border-gray-700 dark:bg-neutral-300 dark:text-neutral-900 cursor-pointer dark:hover:bg-green-600 dark:hover:text-gray-200 lg:inline-flex lg:w-auto">
-                    <svg class="fill-current" width="18" height="18" viewBox="0 0 18 18" fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path fill-rule="evenodd" clip-rule="evenodd"
-                            d="M15.0911 2.78206C14.2125 1.90338 12.7878 1.90338 11.9092 2.78206L4.57524 10.116C4.26682 10.4244 4.0547 10.8158 3.96468 11.2426L3.31231 14.3352C3.25997 14.5833 3.33653 14.841 3.51583 15.0203C3.69512 15.1996 3.95286 15.2761 4.20096 15.2238L7.29355 14.5714C7.72031 14.4814 8.11172 14.2693 8.42013 13.9609L15.7541 6.62695C16.6327 5.74827 16.6327 4.32365 15.7541 3.44497L15.0911 2.78206ZM12.9698 3.84272C13.2627 3.54982 13.7376 3.54982 14.0305 3.84272L14.6934 4.50563C14.9863 4.79852 14.9863 5.2734 14.6934 5.56629L14.044 6.21573L12.3204 4.49215L12.9698 3.84272ZM11.2597 5.55281L5.6359 11.1766C5.53309 11.2794 5.46238 11.4099 5.43238 11.5522L5.01758 13.5185L6.98394 13.1037C7.1262 13.0737 7.25666 13.003 7.35947 12.9002L12.9833 7.27639L11.2597 5.55281Z"
-                            fill=""></path>
-                    </svg>
-                    Edit
-                </button>
             </div>
         </div>
 
@@ -47,13 +36,13 @@
                         Personal Information
                     </h4>
 
-                    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-7 2xl:gap-x-32">
+                    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-7 2xl:gap-x-32">
                         <div>
                             <p class="mb-2 text-xs leading-normal dark:text-gray-400">
                                 First Name
                             </p>
                             <p class="text-sm font-medium dark:text-white/90">
-                                Chowdury
+                                {{ explode(' ', $profile->name)[0] }}
                             </p>
                         </div>
 
@@ -62,7 +51,7 @@
                                 Last Name
                             </p>
                             <p class="text-sm font-medium dark:text-white/90">
-                                Musharof
+                                {{ explode(' ', $profile->name)[count(explode(' ', $profile->name)) - 1] }}
                             </p>
                         </div>
 
@@ -71,7 +60,7 @@
                                 Email address
                             </p>
                             <p class="text-sm font-medium dark:text-white/90">
-                                randomuser@pimjo.com
+                                {{ $profile->email }}
                             </p>
                         </div>
 
@@ -80,22 +69,46 @@
                                 Phone
                             </p>
                             <p class="text-sm font-medium dark:text-white/90">
-                                +09 363 398 46
+                                {{ $profile->phone ?? '--' }}
                             </p>
                         </div>
 
                         <div>
                             <p class="mb-2 text-xs leading-normal dark:text-gray-400">
-                                Bio
+                                Passport ID
                             </p>
                             <p class="text-sm font-medium dark:text-white/90">
-                                Team Manager
+                                {{ $profile->passport_id ?? '--' }}
+                            </p>
+                        </div>
+                        <div>
+                            <p class="mb-2 text-xs leading-normal dark:text-gray-400">
+                                Driver's License
+                            </p>
+                            <p class="text-sm font-medium dark:text-white/90">
+                                {{ $profile->driver_license ?? '--' }}
+                            </p>
+                        </div>
+                        <div>
+                            <p class="mb-2 text-xs leading-normal dark:text-gray-400">
+                                Card ID
+                            </p>
+                            <p class="text-sm font-medium dark:text-white/90">
+                                {{ $profile->card_id ?? '--' }}
+                            </p>
+                        </div>
+                        <div>
+                            <p class="mb-2 text-xs leading-normal dark:text-gray-400">
+                                CPF
+                            </p>
+                            <p class="text-sm font-medium dark:text-white/90">
+                                {{ $profile->cpf ?? '--' }}
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <button @click="isProfileInfoModal = true"
+                <button wire:click="openModal('profile')"
                     class="clean flex w-full items-center justify-center gap-2 rounded-full border px-4 py-3 text-sm font-medium dark:border-gray-700 dark:bg-neutral-300 dark:text-neutral-900 cursor-pointer dark:hover:bg-green-600 dark:hover:text-gray-200 lg:inline-flex lg:w-auto">
                     <svg class="fill-current" width="18" height="18" viewBox="0 0 18 18" fill="none"
                         xmlns="http://www.w3.org/2000/svg">
@@ -121,7 +134,7 @@
                                 Country
                             </p>
                             <p class="text-sm font-medium dark:text-white/90">
-                                United States
+                                {{ $profile->country ?? '--' }}
                             </p>
                         </div>
 
@@ -130,7 +143,7 @@
                                 City/State
                             </p>
                             <p class="text-sm font-medium dark:text-white/90">
-                                Arizona, United States.
+                                {{ $profile->city ?? '--' }}, {{ $profile->state ?? '--' }}
                             </p>
                         </div>
 
@@ -139,32 +152,115 @@
                                 Postal Code
                             </p>
                             <p class="text-sm font-medium dark:text-white/90">
-                                ERT 2489
+                                {{ $profile->postal_code ?? '--' }}
                             </p>
                         </div>
 
                         <div>
                             <p class="mb-2 text-xs leading-normal dark:text-gray-400">
-                                TAX ID
+                                Address
                             </p>
                             <p class="text-sm font-medium dark:text-white/90">
-                                AS4568384
+                                {{ $profile->address ?? '--' }}
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <button @click="isProfileAddressModal = true"
+                <button wire:click="openModal('address')"
                     class="clean flex w-full items-center justify-center gap-2 rounded-full border px-4 py-3 text-sm font-medium dark:border-gray-700 dark:bg-neutral-300 dark:text-neutral-900 cursor-pointer dark:hover:bg-green-600 dark:hover:text-gray-200 lg:inline-flex lg:w-auto">
                     <svg class="fill-current" width="18" height="18" viewBox="0 0 18 18" fill="none"
                         xmlns="http://www.w3.org/2000/svg">
                         <path fill-rule="evenodd" clip-rule="evenodd"
                             d="M15.0911 2.78206C14.2125 1.90338 12.7878 1.90338 11.9092 2.78206L4.57524 10.116C4.26682 10.4244 4.0547 10.8158 3.96468 11.2426L3.31231 14.3352C3.25997 14.5833 3.33653 14.841 3.51583 15.0203C3.69512 15.1996 3.95286 15.2761 4.20096 15.2238L7.29355 14.5714C7.72031 14.4814 8.11172 14.2693 8.42013 13.9609L15.7541 6.62695C16.6327 5.74827 16.6327 4.32365 15.7541 3.44497L15.0911 2.78206ZM12.9698 3.84272C13.2627 3.54982 13.7376 3.54982 14.0305 3.84272L14.6934 4.50563C14.9863 4.79852 14.9863 5.2734 14.6934 5.56629L14.044 6.21573L12.3204 4.49215L12.9698 3.84272ZM11.2597 5.55281L5.6359 11.1766C5.53309 11.2794 5.46238 11.4099 5.43238 11.5522L5.01758 13.5185L6.98394 13.1037C7.1262 13.0737 7.25666 13.003 7.35947 12.9002L12.9833 7.27639L11.2597 5.55281Z"
-                            fill=""></path>
+                            fill="">
+                        </path>
                     </svg>
                     Edit
                 </button>
             </div>
         </div>
+    </div>
+    <!-- Profile Info Modal -->
+    <div @class([
+        'absolute inset-0 z-10 flex items-center justify-center bg-black/30',
+        'hidden' => $modal === false,
+    ])>
+
+        <form wire:submit.prevent='editProfile'
+            class="p-5 bg-neutral-800 border min-w-[350px] shadow-xl border-neutral-500 rounded-2xl">
+            @if ($profileModal === true)
+                <h2 class="text-center font-bold text-3xl">Edit Profile</h2>
+
+                <div class="grid gap-4 mt-5 mb-4">
+                    <label class="text-sm text-neutral-500">Name</label>
+                    <input
+                        class="hover:bg-neutral-800 hover:placeholder:text-neutral-300 hover:border-neutral-300 transition"
+                        type="text" value='{{ $profile->name ?? 'N/A' }}' {{ $disable == false ? 'disabled' : '' }}
+                        placeholder="Name" />
+                    <label class="text-sm text-neutral-500">Phone</label>
+                    <input
+                        class="hover:bg-neutral-800 hover:placeholder:text-neutral-300 hover:border-neutral-300 transition"
+                        type="text" value='{{ $profile->phone ?? 'N/A' }}'
+                        {{ $disable == false ? 'disabled' : '' }} placeholder="Phone" />
+                </div>
+
+                <div class="flex gap-2 items-center justify-start pl-1 mb-5">
+                    <input type="checkbox" wire:model.live="disable" id="disable-profile" name="disable-profile"
+                        value="{{ $disable }}" />
+                    <label for="disable-profile" class="text-sm text-neutral-500">Disable fields</label>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 border-t border-t-neutral-700 pt-5">
+                    <input class="py-2 text-[14px]" type="submit" value="Confirm">
+                    <input class="py-2 text-[14px] hover:bg-white hover:text-black transition cursor-pointer"
+                        type="button" wire:click='closeModal' value="Cancel">
+                </div>
+            @endif
+
+            @if ($addressModal === true)
+                <h2 class="text-center font-bold text-2xl">Edit Address</h2>
+
+                <div class="grid gap-4 my-5">
+                    <label class="text-sm text-neutral-500">Country</label>
+                    <input
+                        class="hover:bg-neutral-800 hover:placeholder:text-neutral-300 hover:border-neutral-300 transition"
+                        type="text" placeholder="Country" value='{{ $profile->country ?? 'N/A' }}'
+                        {{ $disable == false ? 'disabled' : '' }} />
+                    <label class="text-sm text-neutral-500">State</label>
+                    <input
+                        class="hover:bg-neutral-800 hover:placeholder:text-neutral-300 hover:border-neutral-300 transition"
+                        type="text" placeholder="State" value='{{ $profile->state ?? 'N/A' }}'
+                        {{ $disable == false ? 'disabled' : '' }} />
+                    <label class="text-sm text-neutral-500">City</label>
+                    <input
+                        class="hover:bg-neutral-800 hover:placeholder:text-neutral-300 hover:border-neutral-300 transition"
+                        type="text" placeholder="City" value='{{ $profile->city ?? 'N/A' }}'
+                        {{ $disable == false ? 'disabled' : '' }} />
+                    <label class="text-sm text-neutral-500">Address</label>
+                    <input
+                        class="hover:bg-neutral-800 hover:placeholder:text-neutral-300 hover:border-neutral-300 transition"
+                        type="text" placeholder="Address" value='{{ $profile->address ?? 'N/A' }}'
+                        {{ $disable == false ? 'disabled' : '' }} />
+                    <label class="text-sm text-neutral-500">Postal Code</label>
+                    <input
+                        class="hover:bg-neutral-800 hover:placeholder:text-neutral-300 hover:border-neutral-300 transition"
+                        type="text" placeholder="Postal Code" value='{{ $profile->postal_code ?? 'N/A' }}'
+                        {{ $disable == false ? 'disabled' : '' }} />
+                </div>
+
+                <div class="flex gap-2 items-center justify-start pl-1 mb-5">
+                    <input type="checkbox" wire:model.live="disable" id="disable-profile" name="disable-profile"
+                        value="{{ $disable }}" />
+                    <label for="disable-profile" class="text-sm text-neutral-500">Disable fields</label>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 border-t border-t-neutral-700 pt-5">
+                    <input class="py-2 text-[14px]" type="submit" value="Confirm">
+                    <input class="py-2 text-[14px] hover:bg-white hover:text-black transition cursor-pointer"
+                        type="button" wire:click='closeModal()' value="Cancel">
+                </div>
+            @endif
+        </form>
     </div>
 </section>

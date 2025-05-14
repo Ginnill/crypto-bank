@@ -1,7 +1,7 @@
 <section id="swap-cripto" class="container mx-auto">
     <div class="flex justify-center items-center">
         <div class="w-full p-6">
-            <h2 class="text-2xl font-bold text-center mx-auto mb-10">Swap Cripto</h2>
+            <h2 class="text-5xl font-bold text-center mx-auto mb-10">Swap Cripto</h2>
             <form wire:submit.prevent="swap"
                 class="bg-neutral-700/30 shadow-md max-w-2xl mx-auto rounded-xl px-8 pt-6 pb-8">
                 <div class="mt-4 mb-5 grid gap-3">

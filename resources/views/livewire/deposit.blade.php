@@ -2,7 +2,7 @@
     <div class="container mx-auto">
         <div class="flex justify-center items-center">
             <div class="w-full p-6">
-                <h2 class="text-2xl font-bold text-center mx-auto mb-10">Depósito</h2>
+                <h2 class="text-5xl font-bold text-center mx-auto mb-10">Depósito</h2>
                 <form wire:submit.prevent="deposit"
                     class="bg-neutral-700/30 shadow-md max-w-2xl mx-auto rounded-xl px-8 pt-6 pb-8">
                     <div class="mb-4 grid gap-3">

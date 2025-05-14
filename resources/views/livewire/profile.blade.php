@@ -183,7 +183,7 @@
     </div>
     <!-- Profile Info Modal -->
     <div @class([
-        'absolute inset-0 z-10 flex items-center justify-center bg-black/30',
+        'fixed inset-0 z-10 flex items-center justify-center bg-black/30',
         'hidden' => $modal === false,
     ])>
 
@@ -260,6 +260,9 @@
                     <input class="py-2 text-[14px] hover:bg-white hover:text-black transition cursor-pointer"
                         type="button" wire:click='closeModal()' value="Cancel">
                 </div>
+            @endif
+            @if (session('message'))
+                <p class="text-center py-3">{{ session('message') }}</p>
             @endif
         </form>
     </div>

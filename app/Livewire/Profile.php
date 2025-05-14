@@ -45,6 +45,11 @@ class Profile extends Component
         $request->validate([
             'name' => 'nullable|string',
             'phone' => 'nullable|string',
+            'country' => 'nullable|string',
+            'state' => 'nullable|string',
+            'city' => 'nullable|string',
+            'address' => 'nullable|string',
+            'postalCode' => 'nullable|string',
         ]);
 
         $user = Auth::user();

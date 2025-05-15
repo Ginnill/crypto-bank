@@ -44,6 +44,7 @@ return [
 
     'sumsub' => [
         'token' => env('SUMSUB_APP_TOKEN'),
+        'secret' => env('SUMSUB_SECRET'),
     ],
 
 ];

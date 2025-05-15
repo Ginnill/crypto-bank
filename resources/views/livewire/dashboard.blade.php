@@ -68,7 +68,16 @@
                     <p class="text-neutral-400 text-sm">Increase your limit today!</p>
                 </div>
             </div>
-            <a href="/verificacao" class="button-style block mt-3 py-2 text-center">Verify</a>
+            <a wire:click='verify'
+                class="button-style mt-3 py-2 text-center flex items-center justify-center gap-3">Verify
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" wire:target='verify'
+                    wire:loading.class.remove="hidden" fill="currentColor"
+                    class="bi bi-arrow-clockwise animate-spin hidden" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z" />
+                    <path
+                        d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466" />
+                </svg>
+            </a>
         </div>
 
         {{-- Cripto Coin Balance --}}
@@ -190,4 +199,33 @@
             </div>
         </section>
     </div>
+
+    <script src="https://static.sumsub.com/idensic/static/sns-websdk-builder.js"></script>
+
+    <div id="sumsub-websdk-container"></div>
+
+    @script
+        <script>
+            Livewire.on('sumsub-token', (token) => {
+                async function initSumsubSdk() {
+                    const sdk = snsWebSdk.init(token, () => Promise.resolve(token))
+                        .withConf({
+                            lang: 'en',
+                            theme: 'dark'
+                        })
+                        .withOptions({
+                            addViewportTag: false,
+                            adaptIframeHeight: true
+                        })
+                        .on('idCheck.onStepCompleted', (payload) => console.log('Step completed:', payload))
+                        .on('idCheck.onError', (err) => console.error('Error:', err))
+                        .build();
+
+                    sdk.launch('#sumsub-websdk-container');
+                }
+
+                initSumsubSdk();
+            })
+        </script>
+    @endscript
 </main>

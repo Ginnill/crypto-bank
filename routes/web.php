@@ -39,4 +39,4 @@ Livewire::setScriptRoute(function ($handle) {
 });
 
 // api verification
-Route::post('/verify/account', [Controller\VerifyAccountWebhookController::class, 'handle'])->name('api.verify.account');
+Route::get('/verify/account', [Controller\VerifyAccountWebhookController::class, 'handle'])->name('api.verify.account');

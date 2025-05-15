@@ -8,11 +8,21 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Number;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Session;
+use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
+use RuntimeException;
 
 class Dashboard extends Component
 {
 
     public $totalBalance, $coinBalance = [], $transactions = [];
+    public $appToken, $secretKey;
+
+    public function __construct()
+    {
+        $this->appToken = config('services.sumsub.token');
+        $this->secretKey = config('services.sumsub.secret');
+    }
 
     public function mount()
     {
@@ -45,6 +55,7 @@ class Dashboard extends Component
         $user = Auth::user();
         $levelName = 'id-and-liveness'; // Defina o nível conforme configurado na Sumsub
         $url = 'https://api.sumsub.com/resources/accessTokens/sdk';
+        $ts = time();
 
         $data = json_encode([
             "applicantIdentifiers" => [
@@ -54,19 +65,23 @@ class Dashboard extends Component
             "ttlInSecs" => 600,
             "userId" => $userId,
             "levelName" => $levelName,
-            "externalActionId" => $userId,
+            // "externalActionId" => $userId,
         ]);
+
+        $dataSign = hash_hmac('sha256', $ts . 'POST' . '/resources/accessTokens/sdk' . $data, $this->secretKey);
 
         try {
             $response = Http::withHeaders([
                 'Content-Type' => 'application/json',
+                'X-App-Token' => $this->appToken,
+                'X-App-Access-Sig' => $dataSign,
+                'X-App-Access-Ts' => (string) $ts,
             ])->withBody($data, 'application/json')->post($url)->throw()->json();
 
             $this->dispatch('sumsubtoken', token: $response);
         } catch (RequestException $th) {
-            // dd([$th->response->json(), $userId, $user->email, $user->phone]);
             Session::flash('error', 'An error occurred');
-            info('Error in Sumsub API', [
+            info('Error in Sumsub API #123501', [
                 'user_id' => $userId,
                 'email' => $user->email,
                 'phone' => $user->phone,

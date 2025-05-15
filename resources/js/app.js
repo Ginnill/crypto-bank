@@ -33,8 +33,6 @@ function getNewAccessToken() {
 }
 
 document.addEventListener("sumsubtoken", (event) => {
-    console.log("sumsubtoken", event.detail);
-    
-    const { accessToken } = event.detail;
-    launchWebSdk(accessToken);
+    const data = event.detail;
+    launchWebSdk(data.token.token);
 })

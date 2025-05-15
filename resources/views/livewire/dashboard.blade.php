@@ -78,6 +78,9 @@
                         d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466" />
                 </svg>
             </a>
+            @if (session('error'))
+                <p class="text-red-400 text-sm text-center mt-3">{{ session('error') }}</p>
+            @endif
         </div>
 
         {{-- Cripto Coin Balance --}}
@@ -199,35 +202,4 @@
             </div>
         </section>
     </div>
-
-    <script src="https://static.sumsub.com/idensic/static/sns-websdk-builder.js"></script>
-
-    <div id="sumsub-websdk-container"></div>
-
-    @script
-        <script>
-            Livewire.on('sumsub-token', (token) => {
-                console.log('recebi');
-                
-                async function initSumsubSdk() {
-                    const sdk = snsWebSdk.init(token, () => Promise.resolve(token))
-                        .withConf({
-                            lang: 'en',
-                            theme: 'dark'
-                        })
-                        .withOptions({
-                            addViewportTag: false,
-                            adaptIframeHeight: true
-                        })
-                        .on('idCheck.onStepCompleted', (payload) => console.log('Step completed:', payload))
-                        .on('idCheck.onError', (err) => console.error('Error:', err))
-                        .build();
-
-                    sdk.launch('#sumsub-websdk-container');
-                }
-
-                initSumsubSdk();
-            })
-        </script>
-    @endscript
 </main>

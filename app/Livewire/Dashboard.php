@@ -2,10 +2,12 @@
 
 namespace App\Livewire;
 
+use Illuminate\Http\Client\RequestException;
 use Livewire\Component;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Number;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Session;
 
 class Dashboard extends Component
 {
@@ -39,37 +41,37 @@ class Dashboard extends Component
 
     public function verify()
     {
-        $userId = Auth::id(); // ou algum identificador único
+        $userId = Auth::id();
+        $user = Auth::user();
         $levelName = 'id-and-liveness'; // Defina o nível conforme configurado na Sumsub
+        $url = 'https://api.sumsub.com/resources/accessTokens/sdk';
 
-        $appToken = config('services.sumsub.token');
-        $appSecret = config('services.sumsub.secret');
-        $url = 'https://api.sumsub.com/resources/accessTokens';
-
-        $ts = time();
-        $body = json_encode([
-            'userId' => $userId,
-            'levelName' => $levelName,
-            'ttlInSecs' => 600,
+        $data = json_encode([
+            "applicantIdentifiers" => [
+                "email" => $user->email,
+                "phone" => $user->phone,
+            ],
+            "ttlInSecs" => 600,
+            "userId" => $userId,
+            "levelName" => $levelName,
+            "externalActionId" => $userId,
         ]);
-
-        $signature = hash_hmac('sha256', $ts . 'POST' . '/resources/accessTokens' . $body, $appSecret);
 
         try {
             $response = Http::withHeaders([
                 'Content-Type' => 'application/json',
-                'X-App-Token' => $appToken,
-                'X-App-Access-Sig' => $signature,
-                'X-App-Access-Ts' => $ts,
-            ])->post($url, json_decode($body, true))->throw();
+            ])->withBody($data, 'application/json')->post($url)->throw()->json();
 
-            if ($response->successful()) {
-                $token = $response->json('token');
-
-                // Emite um evento para o JS com o token
-                $this->dispatch('sumsub-token', token: $token);
-            }
-        } catch (\Throwable $th) {
+            $this->dispatch('sumsubtoken', token: $response);
+        } catch (RequestException $th) {
+            // dd([$th->response->json(), $userId, $user->email, $user->phone]);
+            Session::flash('error', 'An error occurred');
+            info('Error in Sumsub API', [
+                'user_id' => $userId,
+                'email' => $user->email,
+                'phone' => $user->phone,
+                'error' => $th->getMessage(),
+            ]);
             return response()->json(['error' => 'An error occurred: ' . $th->getMessage()], 500);
         }
     }

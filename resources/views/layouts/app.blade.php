@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <meta description="Sofy Pay – Simplifying crypto trading with real-time insights, tools, and secure transactions.">
     <title>{{ $title ?? 'Sofy Pay – Secure & Smart Crypto Payments' }}</title>
 
@@ -30,9 +30,12 @@
         <div class="flex-1 flex flex-col justify-between">
             <x-header />
             {{ $slot }}
+            <div id="sumsub-websdk-container"></div>
             <x-footer />
         </div>
     </div>
+
+    <script src="https://static.sumsub.com/idensic/static/sns-websdk-builder.js"></script>
     @livewireScripts()
 </body>
 

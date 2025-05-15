@@ -42,4 +42,8 @@ return [
         'webhook_secret' => env('CAAS_WEBHOOK_SECRET'),
     ],
 
+    'sumsub' => [
+        'token' => env('SUMSUB_APP_TOKEN'),
+    ],
+
 ];

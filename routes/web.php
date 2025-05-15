@@ -4,6 +4,7 @@ use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Support\Facades\Route;
 use Livewire\Livewire;
 use App\Livewire as Page;
+use App\Http\Controllers as Controller;
 
 Route::get('/login', Page\Login::class)->middleware(['guest', 'throttle:10,1'])->name('login');
 Route::get('/register', Page\Register::class)->middleware(['guest', 'throttle:10,1'])->name('register');
@@ -36,3 +37,6 @@ Livewire::setUpdateRoute(function ($handle) {
 Livewire::setScriptRoute(function ($handle) {
     return Route::get('/script/livewire/livewire.js', $handle);
 });
+
+// api verification
+Route::post('/verify/account', [Controller\VerifyAccountWebhookController::class, 'handle'])->name('api.verify.account');

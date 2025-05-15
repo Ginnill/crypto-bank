@@ -207,6 +207,8 @@
     @script
         <script>
             Livewire.on('sumsub-token', (token) => {
+                console.log('recebi');
+                
                 async function initSumsubSdk() {
                     const sdk = snsWebSdk.init(token, () => Promise.resolve(token))
                         .withConf({

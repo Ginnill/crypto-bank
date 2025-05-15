@@ -2,16 +2,18 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
-    <meta charset="utf-8">
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta description="Sofy Pay - Your go-to platform for cryptocurrency trading and information.">
-    <title>{{ $title ?? 'Sofy Pay' }}</title>
+    <meta description="Sofy Pay – Simplifying crypto trading with real-time insights, tools, and secure transactions.">
+    <title>{{ $title ?? 'Sofy Pay – Secure & Smart Crypto Payments' }}</title>
 
-    <meta name="description" content="Sofy Pay - Your go-to platform for cryptocurrency trading and information.">
-    <meta property="og:title" content="Sofy Pay" />
-    <meta property="og:description" content="Sofy Pay - Your go-to platform for cryptocurrency trading and information." />
-    {{-- <meta property="og:image" content="{{ asset('images/logo.png') }}" /> --}}
-    <meta property="og:url" content="{{ url()->current() }}" />
+    <meta name="description"
+        content="Sofy Pay – Simplifying crypto trading with real-time insights, tools, and secure transactions.">
+    <meta property="og:title" content="Sofy Pay – Secure & Smart Crypto Payments">
+    <meta property="og:description"
+        content="Sofy Pay – Simplifying crypto trading with real-time insights, tools, and secure transactions.">
+    {{-- <meta property="og:image" content="{{ asset('images/logo.png') }}" > --}}
+    <meta property="og:url" content="{{ url()->current() }}">
     <meta name="twitter:card" content="summary_large_image">
     {{-- <link rel="icon" href="{{ asset('images/logo.png') }}" type="image/png"> --}}
 

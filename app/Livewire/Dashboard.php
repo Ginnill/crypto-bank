@@ -5,7 +5,6 @@ namespace App\Livewire;
 use Livewire\Component;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Number;
-use App\Http\Controllers\VerifyAccountController;
 use Illuminate\Support\Facades\Http;
 
 class Dashboard extends Component

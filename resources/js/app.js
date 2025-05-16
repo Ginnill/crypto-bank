@@ -13,10 +13,14 @@ function launchWebSdk(accessToken) {
             lang: "en", //language of WebSDK texts and comments (ISO 639-1 format)
             theme: "dark",
         })
-        .withOptions({ addViewportTag: false, adaptIframeHeight: true })
+        .withOptions({
+            addViewportTag: false,
+            adaptIframeHeight: true
+        })
         // see below what kind of messages WebSDK generates
         .on("idCheck.onStepCompleted", (payload) => {
             console.log("onStepCompleted", payload);
+            window.location.href = "/";
         })
         .on("idCheck.onError", (error) => {
             console.log("onError", error);
@@ -34,5 +38,6 @@ function getNewAccessToken() {
 
 document.addEventListener("sumsubtoken", (event) => {
     const data = event.detail;
+    document.querySelector('#sumsub-websdk-container').classList.remove('hidden')
     launchWebSdk(data.token.token);
 })

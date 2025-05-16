@@ -29,13 +29,21 @@
         @endif
         <div class="flex-1 flex flex-col justify-between">
             <x-header />
+            <div id="sumsub-websdk-container" @class([
+                'rounded-3xl',
+                'mx-5',
+                'border border-neutral-600',
+                'overflow-hidden',
+                'hidden',
+            ])></div>
             {{ $slot }}
-            <div id="sumsub-websdk-container"></div>
             <x-footer />
         </div>
     </div>
 
+
     <script src="https://static.sumsub.com/idensic/static/sns-websdk-builder.js"></script>
+
     @livewireScripts()
 </body>
 

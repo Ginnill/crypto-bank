@@ -8,15 +8,12 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Number;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Session;
-use Psr\Http\Message\RequestInterface;
-use Psr\Http\Message\ResponseInterface;
-use RuntimeException;
 
 class Dashboard extends Component
 {
 
     public $totalBalance, $coinBalance = [], $transactions = [];
-    public $appToken, $secretKey;
+    public $appToken, $secretKey, $iframeOn = false;
 
     public function __construct()
     {
@@ -65,7 +62,7 @@ class Dashboard extends Component
             "ttlInSecs" => 600,
             "userId" => $userId,
             "levelName" => $levelName,
-            // "externalActionId" => $userId,
+            "externalActionId" => $userId,
         ]);
 
         $dataSign = hash_hmac('sha256', $ts . 'POST' . '/resources/accessTokens/sdk' . $data, $this->secretKey);
@@ -78,6 +75,7 @@ class Dashboard extends Component
                 'X-App-Access-Ts' => (string) $ts,
             ])->withBody($data, 'application/json')->post($url)->throw()->json();
 
+            $this->iframeOn = true;
             $this->dispatch('sumsubtoken', token: $response);
         } catch (RequestException $th) {
             Session::flash('error', 'An error occurred');
@@ -87,6 +85,7 @@ class Dashboard extends Component
                 'phone' => $user->phone,
                 'error' => $th->getMessage(),
             ]);
+
             return response()->json(['error' => 'An error occurred: ' . $th->getMessage()], 500);
         }
     }

@@ -240,12 +240,15 @@
                                 <span class="text-white text-left">Credit Card</span>
                             </p>
                             <p class="text-neutral-400 text-sm grid">
-                                <span class="text-neutral-100 text-left text-2xl">1234 5678 9012 3456</span>
+                                <span class="text-neutral-100 text-left text-2xl">Coming Soon...</span>
+                                <a class="text-neutral-400 text-left text-sm hover:text-green-600 cursor-pointer transition">
+                                   Click to Order in Advance >
+                                </a>
                             </p>
                             <div class="flex justify-between gap-3">
                                 <p class="text-neutral-400 text-sm grid">
-                                    <span class="text-neutral-400 text-left font-bold">12/25</span>
-                                    <span class="text-white text-left font-bold">Fulana Tropeira de Tal</span>
+                                    <span class="text-neutral-400 text-left font-bold">**/**</span>
+                                    <span class="text-white text-left font-bold">{{auth()->user()->name}}</span>
                                 </p>
                                 <img src="https://brand.mastercard.com/content/dam/mccom/brandcenter/thumbnails/mastercard_vrt_pos_92px_2x.png"
                                     alt="Visa" class="w-[50px] h-[50px] object-cover grayscale invert">

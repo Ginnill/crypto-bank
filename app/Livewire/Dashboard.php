@@ -57,6 +57,19 @@ class Dashboard extends Component
         $url = 'https://api.sumsub.com/resources/accessTokens/sdk';
         $ts = time();
 
+        $checkUpUser = $this->checkUserVerifyExists($userId, $ts);
+
+        $checkupStatusReview = data_get($checkUpUser, 'review.reviewResult');
+
+        if ($checkupStatusReview == strtolower('GREEN')) {
+            Auth::user()->account->update([
+                'status' => strtolower($checkupStatusReview['reviewAnswer']),
+                'review_status' => 'completed'
+            ]);
+
+            return redirect()->route('dashboard');
+        }
+
         $data = json_encode([
             "applicantIdentifiers" => [
                 "email" => $user->email,
@@ -86,6 +99,31 @@ class Dashboard extends Component
                 'user_id' => $userId,
                 'email' => $user->email,
                 'phone' => $user->phone,
+                'error' => $th->getMessage(),
+            ]);
+
+            return response()->json(['error' => 'An error occurred: ' . $th->getMessage()], 500);
+        }
+    }
+
+    public function checkUserVerifyExists($userId, $ts)
+    {
+        $getUrl = "https://api.sumsub.com/resources/applicants/-;externalUserId=$userId/one";
+        $dataSign = hash_hmac('sha256', $ts . 'POST' . "/resources/applicants/-;externalUserId=$userId/one", $this->secretKey);
+
+        try {
+            $response = Http::withHeaders([
+                'Content-Type' => 'application/json',
+                'X-App-Token' => $this->appToken,
+                'X-App-Access-Sig' => $dataSign,
+                'X-App-Access-Ts' => (string) $ts,
+            ])->get($getUrl)->throw()->json();
+
+            return $response;
+        } catch (RequestException $th) {
+            Session::flash('error', 'An error occurred');
+            info('Error in checkup #234789', [
+                'user_id' => $userId,
                 'error' => $th->getMessage(),
             ]);
 

@@ -1,7 +1,10 @@
 import './bootstrap';
+import snsWebSdk from '@sumsub/websdk';
 
 document.addEventListener('livewire:init', () => {
     function launchWebSdk(accessToken) {
+        console.log("launchWebSdk", accessToken);
+        
         let snsWebSdkInstance = snsWebSdk
             .init(
                 accessToken,
@@ -21,21 +24,24 @@ document.addEventListener('livewire:init', () => {
             // see below what kind of messages WebSDK generates
             .on("idCheck.onStepCompleted", (payload) => {
                 console.log("onStepCompleted", payload);
-                window.location.href = "/";
             })
             .on("idCheck.onError", (error) => {
                 console.log("onError", error);
+
+                setTimeout(() => {
+                    snsWebSdkInstance.destroy();
+                    window.location.href = '/';
+                }, 3000)
             })
             .build();
 
         // you are ready to go:
         // just launch the WebSDK by providing the container element for it
-        document.querySelector('#sumsub-websdk-container').innerHTML = '';
         snsWebSdkInstance.launch("#sumsub-websdk-container");
     }
 
     function getNewAccessToken() {
-        Livewire.dispatch('get-new-access-token');
+        Livewire.first().dispatch('get-new-access-token');
         const token = Livewire.on("sumsubtoken", (event) => {
             const data = event.token;
             return data.token;

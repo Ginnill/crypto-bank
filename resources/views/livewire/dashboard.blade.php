@@ -57,7 +57,7 @@
 
             {{-- Cripto Verification --}}
             <div id="verification">
-                @if (auth()->user()->account->status == 'GREEN')
+                @if (auth()->user()->account->status == 'approved')
                     <div class="flex items-center gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="lightgreen"
                             class="bi bi-check-circle" viewBox="0 0 16 16">
@@ -84,7 +84,7 @@
                         <span>Day $10,000</span>
                         <span>Month $100,000</span>
                     </p>
-                @elseif (auth()->user()->account->status == 'approved')
+                @elseif (auth()->user()->account->status == 'green')
                     <div class="flex items-center gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="yellow"
                             class="bi bi-exclamation-circle" viewBox="0 0 16 16">

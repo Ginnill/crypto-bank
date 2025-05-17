@@ -65,7 +65,7 @@ class Dashboard extends Component
             "ttlInSecs" => 600,
             "userId" => $userId,
             "levelName" => $levelName,
-            "externalActionId" => $userId,
+            // "externalActionId" => $userId,
         ]);
 
         $dataSign = hash_hmac('sha256', $ts . 'POST' . '/resources/accessTokens/sdk' . $data, $this->secretKey);

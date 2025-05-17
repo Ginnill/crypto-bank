@@ -41,9 +41,6 @@
         </div>
     </div>
 
-
-    <script src="https://static.sumsub.com/idensic/static/sns-websdk-builder.js"></script>
-
     @livewireScripts()
 </body>
 

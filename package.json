@@ -21,5 +21,8 @@
         "test": "tests"
     },
     "author": "",
-    "license": "ISC"
+    "license": "ISC",
+    "dependencies": {
+        "@sumsub/websdk": "^2.3.16"
+    }
 }

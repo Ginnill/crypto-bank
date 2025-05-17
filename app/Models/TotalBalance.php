@@ -6,7 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class TotalBalance extends Model
 {
-    protected $table = 'total_balances';
+    protected $fillable = [
+        'user_id',
+        'balance',
+        'paid_fees'
+    ];
 
     public function user()
     {

@@ -9,6 +9,7 @@ use Illuminate\Support\Number;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Session;
 use App\Models\Account as AccountModel;
+use Livewire\Attributes\On;
 
 class Dashboard extends Component
 {
@@ -47,6 +48,7 @@ class Dashboard extends Component
         AccountModel::firstOrCreate(['user_id' => Auth::id()]);
     }
 
+    #[On('get-new-access-token')]
     public function verify()
     {
         $userId = Auth::id();

@@ -6,7 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class CoinBalance extends Model
 {
-    protected $table = 'coin_balances';
+    protected $fillable = [
+        'user_id',
+        'coin',
+        'balance'
+    ];
 
     public function user()
     {

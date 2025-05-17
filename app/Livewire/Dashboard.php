@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Number;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Session;
+use App\Models\Account as AccountModel;
 
 class Dashboard extends Component
 {
@@ -15,14 +16,12 @@ class Dashboard extends Component
     public $totalBalance, $coinBalance = [], $transactions = [];
     public $appToken, $secretKey, $iframeOn = false;
 
-    public function __construct()
-    {
-        $this->appToken = config('services.sumsub.token');
-        $this->secretKey = config('services.sumsub.secret');
-    }
-
     public function mount()
     {
+
+        $this->appToken = config('services.sumsub.token');
+        $this->secretKey = config('services.sumsub.secret');
+
         // Total Balance
         $this->totalBalance = Number::format(Auth::user()->totalBalance->balance ?? 0, precision: 2, locale: 'pt_br');
 
@@ -44,6 +43,8 @@ class Dashboard extends Component
                 'updated_at' => $transaction->updated_at->format('H:m'),
             ];
         })->take(10)->toArray();
+
+        AccountModel::firstOrCreate(['user_id' => Auth::id()]);
     }
 
     public function verify()

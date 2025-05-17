@@ -49,20 +49,20 @@ class VerifyAccountWebhookController extends Controller
                 Log::info('Applicant reviewed', $payload);
                 break;
 
-            case 'applicantActivated':
-                $account->update(['status' => 'approved']);
-                Log::info('Applicant activated', $payload);
-                break;
+            // case 'applicantActivated':
+            //     $account->update(['status' => 'approved']);
+            //     Log::info('Applicant activated', $payload);
+            //     break;
 
-            case 'applicantDeactivated':
-                $account->update(['status' => 'deactivated']);
-                Log::info('Applicant deactivated', $payload);
-                break;
+            // case 'applicantDeactivated':
+            //     $account->update(['status' => 'deactivated']);
+            //     Log::info('Applicant deactivated', $payload);
+            //     break;
 
-            case 'applicantReset':
-                $account->update(['status' => 'reset']);
-                Log::info('Applicant reset', $payload);
-                break;
+            // case 'applicantReset':
+            //     $account->update(['status' => 'reset']);
+            //     Log::info('Applicant reset', $payload);
+            //     break;
 
             default:
                 Log::warning('Unhandled webhook type', ['type' => $payload['type']]);

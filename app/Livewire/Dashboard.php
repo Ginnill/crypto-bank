@@ -123,18 +123,19 @@ class Dashboard extends Component
     public function checkUserVerifyExists($userId, $ts)
     {
         $getUrl = "https://api.sumsub.com/resources/applicants/-;externalUserId=$userId/one";
-        $dataSign = hash_hmac('sha256', $ts . 'POST' . "/resources/applicants/-;externalUserId=$userId/one", $this->secretKey);
+        $dataSign = hash_hmac('sha256', $ts . 'GET' . "/resources/applicants/-;externalUserId=$userId/one", $this->secretKey);
 
         try {
             $response = Http::withHeaders([
-                'Content-Type' => 'application/json',
                 'X-App-Token' => $this->appToken,
                 'X-App-Access-Sig' => $dataSign,
                 'X-App-Access-Ts' => (string) $ts,
+                'accept' => 'application/json',
             ])->get($getUrl)->throw()->json();
 
             return $response;
         } catch (RequestException $th) {
+            dd($th);
             Session::flash('error', 'An error occurred');
             info('Error in checkup #234789', [
                 'user_id' => $userId,

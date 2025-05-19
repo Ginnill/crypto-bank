@@ -46,6 +46,18 @@ class Dashboard extends Component
         })->take(10)->toArray();
 
         AccountModel::firstOrCreate(['user_id' => Auth::id()]);
+
+        // fillProfile
+
+        $userId = Auth::id();
+        $user = Auth::user();
+        $ts = time();
+
+        $checkUpUser = $this->checkUserVerifyExists($userId, $ts);
+
+        if ($user->account->status == strtolower('GREEN')) {
+            $this->fillProfile($checkUpUser, $user);
+        }
     }
 
     #[On('get-new-access-token')]
@@ -62,10 +74,12 @@ class Dashboard extends Component
         $checkupStatusReview = data_get($checkUpUser, 'review.reviewResult');
 
         if ($checkupStatusReview == strtolower('GREEN')) {
-            Auth::user()->account->update([
+            $user->account->update([
                 'status' => strtolower($checkupStatusReview['reviewAnswer']),
                 'review_status' => 'completed'
             ]);
+
+            $this->fillProfile($checkUpUser, $user);
 
             return redirect()->route('dashboard');
         }
@@ -129,6 +143,27 @@ class Dashboard extends Component
 
             return response()->json(['error' => 'An error occurred: ' . $th->getMessage()], 500);
         }
+    }
+
+    public function fillProfile($response, $user)
+    {
+        $address = data_get($response, 'info.addresses[0]');
+        $idDocs = data_get($response, 'info.idDocs[0]');
+
+        $user->update([
+            'address' => data_get($address, 'street'),
+            'city' => data_get($address, 'town'),
+            'state' => data_get($address, 'state'),
+            'country' => data_get($address, 'country'),
+            'postal_code' => data_get($address, 'postCode'),
+        ]);
+
+        match (data_get($idDocs, 'type')) {
+            'ID_CARD' => $user->update(['card_id' => data_get($idDocs, 'number')]),
+            'PASSPORT' => $user->update(['passport_id' => data_get($idDocs, 'number')]),
+            'DRIVERS' => $user->update(['driver_license' => data_get($idDocs, 'number')]),
+            default => null,
+        };
     }
 
     public function placeholder(array $params = [])

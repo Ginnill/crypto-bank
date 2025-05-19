@@ -147,8 +147,8 @@ class Dashboard extends Component
 
     public function fillProfile($response, $user)
     {
-        $address = data_get($response, 'info.addresses[0]');
-        $idDocs = data_get($response, 'info.idDocs[0]');
+        $address = data_get($response, 'info.addresses.0');
+        $idDocs = data_get($response, 'info.idDocs.0');
 
         $user->update([
             'address' => data_get($address, 'street'),

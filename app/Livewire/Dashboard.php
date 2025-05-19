@@ -158,7 +158,7 @@ class Dashboard extends Component
             'postal_code' => data_get($address, 'postCode'),
         ]);
 
-        match (data_get($idDocs, 'type')) {
+        match (data_get($idDocs, 'idDocType')) {
             'ID_CARD' => $user->update(['card_id' => data_get($idDocs, 'number')]),
             'PASSPORT' => $user->update(['passport_id' => data_get($idDocs, 'number')]),
             'DRIVERS' => $user->update(['driver_license' => data_get($idDocs, 'number')]),

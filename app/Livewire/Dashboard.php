@@ -135,7 +135,6 @@ class Dashboard extends Component
 
             return $response;
         } catch (RequestException $th) {
-            dd($th);
             Session::flash('error', 'An error occurred');
             info('Error in checkup #234789', [
                 'user_id' => $userId,

@@ -2,26 +2,35 @@
 
 namespace App\Livewire;
 
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
+use App\Http\Controllers\BrasilBitcoinController;
 
 class Deposit extends Component
 {
-    public $wallet, $address, $message;
+    public $amount, $market, $side, $price, $priceNoMarkup, $cryptoAmount, $message;
 
     public function deposit()
     {
-        $this->validate([
-            'wallet' => 'required|string',
-            'network' => 'required|string',
-        ]);
+        $response = $this->getTradePrice();
+        $this->price = $response['price'];
+        $this->priceNoMarkup = $response['priceWithoutMarkup'];
+        $this->cryptoAmount = $response['cryptoAmount'];
+    }
 
-        if ($this->wallet == '' || $this->address == '' || $this->amount == '') {
-            $this->message = 'Preencha todos os campos.';
-            return;
+
+    public function updating($property)
+    {
+        if ($property == 'amount' || $property == 'market' || $property == 'side') {
+            $this->deposit();
         }
+    }
 
-        // Aqui você pode adicionar a lógica para processar o depósito
-        $this->message = 'Depósito realizado com sucesso!';
+    public function getTradePrice()
+    {
+        $controller = new BrasilBitcoinController();
+        $response = $controller->getTradePrice($this->market, $this->amount, $this->side);
+        return $response;
     }
 
     public function render()

@@ -9,6 +9,11 @@ class UserFee extends Model
     protected $fillable = [
         'user_id',
         'type',
-        'fee'
+        'fee',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

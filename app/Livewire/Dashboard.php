@@ -14,7 +14,7 @@ use Livewire\Attributes\On;
 class Dashboard extends Component
 {
 
-    public $totalBalance, $coinBalance = [], $transactions = [];
+    public $totalBalance, $coinBalance = [], $transactions = [], $wallets = [];
     public $appToken, $secretKey, $iframeOn = false;
 
     public function mount()
@@ -25,6 +25,12 @@ class Dashboard extends Component
 
         // Total Balance
         $this->totalBalance = Number::format(Auth::user()->totalBalance->balance ?? 0, precision: 2, locale: 'pt_br');
+
+        $this->wallets = Auth::user()->wallets->map(function ($coin) {
+            return [
+                'coin' => $coin->coin,
+            ];
+        })->toArray();
 
         // Coin Balance
         $this->coinBalance = Auth::user()->coinBalance->map(function ($coin) {

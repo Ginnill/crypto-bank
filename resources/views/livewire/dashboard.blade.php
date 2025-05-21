@@ -133,13 +133,31 @@
 
             {{-- Cripto Coin Balance --}}
             <section class="w-full grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mt-5">
-                @forelse ($coinBalance as $coin)
-                    <div
-                        class="grid gap-2 border-2 border-neutral-700 hover:border-green-600/70 transition py-5 px-7 rounded-3xl">
-                        <h2 class="text-xl font-medium">$ {{ $coin['coin'] ?? 'N/A' }}</h2>
-                        <p class="text-2xl md:text-3xl lg:text-3xl font-bold">{{ $coin['balance'] ?? 0 }}</p>
-                        <p class="text-neutral-400 text-sm">={{ $coin['balance'] ?? 0 }} USD</p>
-                    </div>
+                @php
+                    $saveCrypto = [];
+                @endphp
+                @forelse ($wallets as $walletCoin)
+                    @foreach ($coinBalance as $coin)
+                        @if ($walletCoin['coin'] == $coin['coin'])
+                            <div
+                                class="grid gap-2 border-2 border-neutral-700 hover:border-green-600/70 transition py-5 px-7 rounded-3xl">
+                                <h2 class="text-xl font-medium">$ {{ $coin['coin'] ?? 'N/A' }}</h2>
+                                <p class="text-2xl md:text-3xl lg:text-3xl font-bold">{{ $coin['balance'] ?? 0 }}</p>
+                                <p class="text-neutral-400 text-sm">={{ $coin['balance'] ?? 0 }} USD</p>
+                            </div>
+                            @php
+                                $saveCrypto[] = $coin['coin'];
+                            @endphp
+                        @endif
+                    @endforeach
+                    @if (!in_array($walletCoin['coin'], $saveCrypto))
+                        <div
+                            class="grid gap-2 border-2 border-neutral-700 hover:border-green-600/70 transition py-5 px-7 rounded-3xl">
+                            <h2 class="text-xl font-medium">$ {{ $walletCoin['coin'] ?? 'N/A' }}</h2>
+                            <p class="text-2xl md:text-3xl lg:text-3xl font-bold">0</p>
+                            <p class="text-neutral-400 text-sm">=0 USD</p>
+                        </div>
+                    @endif
                 @empty
                     <a wire:navigate href={{ route('coins') }}
                         class="grid max-lg:col-span-2 group hover:border-green-600/70 transition gap-2 relative border-2 border-neutral-700 py-5 px-7 rounded-3xl">
@@ -147,7 +165,8 @@
                         <p class="text-2xl md:text-3xl lg:text-3xl font-bold">$ 0</p>
                         <p class="text-neutral-400 group-hover:text-green-600 text-sm underline transition">Click to
                             create
-                            Wallet ></p>
+                            Wallet >
+                        </p>
                         {{--  --}}
                         <svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" fill="currentColor"
                             class="bi bi-currency-bitcoin opacity-40 absolute top-5 right-5 bg-yellow-600  group-hover:opacity-100 transition rounded-full p-1"
@@ -241,14 +260,15 @@
                             </p>
                             <p class="text-neutral-400 text-sm grid">
                                 <span class="text-neutral-100 text-left text-2xl">Coming Soon...</span>
-                                <a class="text-neutral-400 text-left text-sm hover:text-green-600 cursor-pointer transition">
-                                   Click to Order in Advance >
+                                <a
+                                    class="text-neutral-400 text-left text-sm hover:text-green-600 cursor-pointer transition">
+                                    Click to Order in Advance >
                                 </a>
                             </p>
                             <div class="flex justify-between gap-3">
                                 <p class="text-neutral-400 text-sm grid">
                                     <span class="text-neutral-400 text-left font-bold">**/**</span>
-                                    <span class="text-white text-left font-bold">{{auth()->user()->name}}</span>
+                                    <span class="text-white text-left font-bold">{{ auth()->user()->name }}</span>
                                 </p>
                                 <img src="https://brand.mastercard.com/content/dam/mccom/brandcenter/thumbnails/mastercard_vrt_pos_92px_2x.png"
                                     alt="Visa" class="w-[50px] h-[50px] object-cover grayscale invert">

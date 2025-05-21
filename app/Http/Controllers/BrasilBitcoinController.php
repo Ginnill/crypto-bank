@@ -87,6 +87,23 @@ class BrasilBitcoinController extends Controller
         }
     }
 
+    public function executeTrade($market = 'BRLBTC', $amount = 0, $side = 'buy', $price = 0)
+    {
+        try {
+            $response = $this->client()->post("$this->apiUrl/executeTrade", [
+                'market' => $market,
+                'amount' => $amount,
+                'side' => $side,
+                'price' => $price,
+            ])->throw()->json();
+
+            return $response;
+        } catch (RequestException $e) {
+            Log::error('Erro ao consultar depósitos', ['error' => $e->getMessage()]);
+            return response()->json(['error' => 'Erro ao consultar depósitos'], 500);
+        }
+    }
+
     public function coinInformation($coin)
     {
         try {

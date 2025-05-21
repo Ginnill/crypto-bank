@@ -16,6 +16,7 @@ class Deposit extends Component
         $priceNoMarkup,
         $cryptoAmount,
         $wallets = [],
+        $userCryptoBalance = 0,
         $message;
 
     public function mount()
@@ -35,6 +36,30 @@ class Deposit extends Component
         $this->price = data_get($response, 'price');
     }
 
+    public function executeTrade()
+    {
+        if ($this->amount === null || $this->market <= 0) {
+            $this->message = 'Please enter a valid amount and market';
+            return;
+        }
+        $editMarket = str_replace('BRL', '', $this->market);
+        $controller = new BrasilBitcoinController();
+
+        if ($this->userCryptoBalance < $this->amount) {
+            $this->message = 'Insufficient balance';
+            return;
+        }
+
+        $this->deposit();
+        $response = $controller->executeTrade($editMarket . 'BRL', $this->cryptoAmount, $this->side, $this->price);
+
+        if (data_get($response, 'success')) {
+            $this->message = 'Trade executed successfully!';
+        } else {
+            $this->message = 'Error executing trade';
+        }
+    }
+
 
     public function updating($property, $value)
     {
@@ -46,6 +71,12 @@ class Deposit extends Component
                 $this->coinInformation();
             }
         }
+
+        // if ($property == 'market') {
+        //     $editMarket = str_replace('BRL', '', $this->market);
+        //     $getCoin = Auth::user()->coinBalance->where('coin', $editMarket)->first();
+        //     $this->userCryptoBalance = data_get($getCoin, 'balance', 0);
+        // }
     }
 
     public function getTradePrice()

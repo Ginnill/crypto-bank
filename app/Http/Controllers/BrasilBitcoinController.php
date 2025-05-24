@@ -32,11 +32,12 @@ class BrasilBitcoinController extends Controller
         ])->timeout(10);
     }
 
-    public function createWallet($cryptoCoin)
+    public function createWallet($cryptoCoin, $network)
     {
         try {
             $response = $this->client()->get("$this->apiUrl/generateNewCryptoAddress", [
                 'coin' => $cryptoCoin,
+                'network' => $network,
             ])->throw()->json();
 
 
@@ -54,20 +55,6 @@ class BrasilBitcoinController extends Controller
         } catch (RequestException $th) {
             Log::info('Erro ao criar carteira', ['error' => $th->getMessage()]);
             return response()->json(['error' => 'Error create wallet'], 500);
-        }
-    }
-
-    public function getDeposit($address)
-    {
-        try {
-            $response = $this->client()->post("$this->apiUrl/getUserCryptoDeposits", [
-                'address' => $address,
-            ])->throw()->json();
-
-            return $response;
-        } catch (RequestException $e) {
-            Log::error('Erro ao consultar depósitos', ['error' => $e->getMessage()]);
-            return response()->json(['error' => 'Erro ao consultar depósitos'], 500);
         }
     }
 
@@ -120,7 +107,6 @@ class BrasilBitcoinController extends Controller
 
     public function sendCrypto($address, $coin, $amount, $network)
     {
-        $user_id = Auth::id();
         try {
             $response = $this->client()->post("$this->apiUrl/sendCrypto", [
                 'address' => $address,
@@ -129,37 +115,15 @@ class BrasilBitcoinController extends Controller
                 'network' => $network,
             ])->throw()->json();
 
-            // $wallet = Wallet::where('user_id', $user_id)
-            //     ->where('coin', $coin)
-            //     ->first();
-
-            // Transaction::create([
-            //     'user_id' => $user_id,
-            //     'wallet_id' => $wallet?->id,
-            //     'type' => 'withdrawal',
-            //     'coin' => $coin,
-            //     'amount' => $response['data']['amount'],
-            //     'fee' => $response['data']['fee'],
-            //     'status' => $response['data']['status'],
-            //     'tx_hash' => null,
-            //     'external_address' => $address,
-            // ]);
-
             return $response;
         } catch (RequestException $e) {
+
+            if ($e->response->json()['message'] == "Endereço inválido.") {
+                return $e->response->json()['message'];
+            }
+
             Log::error('Erro ao enviar cripto', ['error' => $e->getMessage()]);
             return response()->json(['error' => 'Erro ao enviar cripto'], 500);
-        }
-    }
-
-    public function getBalances()
-    {
-        try {
-            $response = $this->client()->get("$this->apiUrl/getUserBalances")->throw()->json();
-            return $response;
-        } catch (RequestException $e) {
-            Log::error('Erro ao consultar saldo', ['error' => $e->getMessage()]);
-            return response()->json(['error' => 'Erro ao consultar saldo'], 500);
         }
     }
 }

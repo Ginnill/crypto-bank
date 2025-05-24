@@ -22,17 +22,15 @@
                 </svg>
                 Home
             </a>
-            <a href="{{ route('withdraw') }}" wire:navigate
+            <a href="{{ route('send') }}" wire:navigate
                 wire:current.exact="text-white border-l border-l-white font-bold"
                 class="text-neutral-400 flex gap-2 hover:text-neutral-300 transition-colors items-center px-4">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                    class="bi bi-box-arrow-up" viewBox="0 0 16 16">
-                    <path fill-rule="evenodd"
-                        d="M3.5 6a.5.5 0 0 0-.5.5v8a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5v-8a.5.5 0 0 0-.5-.5h-2a.5.5 0 0 1 0-1h2A1.5 1.5 0 0 1 14 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 14.5v-8A1.5 1.5 0 0 1 3.5 5h2a.5.5 0 0 1 0 1z" />
-                    <path fill-rule="evenodd"
-                        d="M7.646.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 1.707V10.5a.5.5 0 0 1-1 0V1.707L5.354 3.854a.5.5 0 1 1-.708-.708z" />
+                    class="bi bi-send" viewBox="0 0 16 16">
+                    <path
+                        d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576zm6.787-8.201L1.591 6.602l4.339 2.76z" />
                 </svg>
-                Withdraw
+                Send
             </a>
             <a href="{{ route('deposit') }}" wire:navigate
                 wire:current.exact="text-white border-l border-l-white font-bold"
@@ -56,7 +54,7 @@
                 </svg>
                 Wallet
             </a>
-            <a href="{{ route('swap') }}" wire:navigate
+            {{-- <a href="{{ route('swap') }}" wire:navigate
                 wire:current.exact="text-white border-l border-l-white font-bold"
                 class="text-neutral-400 flex gap-2 hover:text-neutral-300 transition-colors items-center px-4">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
@@ -65,7 +63,7 @@
                         d="M4.5 9a3.5 3.5 0 1 0 0 7h7a3.5 3.5 0 1 0 0-7zm7 6a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5m-7-14a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5m2.45 0A3.5 3.5 0 0 1 8 3.5 3.5 3.5 0 0 1 6.95 6h4.55a2.5 2.5 0 0 0 0-5zM4.5 0h7a3.5 3.5 0 1 1 0 7h-7a3.5 3.5 0 1 1 0-7" />
                 </svg>
                 Convert
-            </a>
+            </a> --}}
             <a href="{{ route('transactions') }}" wire:navigate
                 wire:current.exact="text-white border-l border-l-white font-bold"
                 class="text-neutral-400 flex gap-2 hover:text-neutral-300 transition-colors items-center px-4">

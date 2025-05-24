@@ -33,7 +33,7 @@
         </div>
     @endif
     <div class="rounded-2xl border p-5 dark:border-neutral-700 lg:p-6">
-        <div class="grid gap-5 pr-7">
+        <div class="grid gap-5 {{ blank($transactions) ? '' : 'pr-7' }}">
             @forelse ($transactions as $transaction)
                 @if ($transaction['transaction_type'] == 'credit')
                     <div
@@ -57,9 +57,11 @@
                             </p>
                         </div>
                         <p class="text-neutral-400 text-right">
-                            <span class="text-neutral-300">{{ $transaction['updated_at']->format('d M y') ?? 'N/A' }}</span>
+                            <span
+                                class="text-neutral-300">{{ $transaction['updated_at']->format('d M y') ?? 'N/A' }}</span>
                             <br>
-                            <span class="text-neutral-500">{{ $transaction['updated_at']->format('H:m') ?? 'N/A' }}</span>
+                            <span
+                                class="text-neutral-500">{{ $transaction['updated_at']->format('H:m') ?? 'N/A' }}</span>
                         </p>
                     </div>
                 @else
@@ -83,9 +85,11 @@
                             </p>
                         </div>
                         <p class="text-neutral-400 text-right">
-                            <span class="text-neutral-300">{{ $transaction['updated_at']->format('d M y') ?? 'N/A' }}</span>
+                            <span
+                                class="text-neutral-300">{{ $transaction['updated_at']->format('d M y') ?? 'N/A' }}</span>
                             <br>
-                            <span class="text-neutral-500">{{ $transaction['updated_at']->format('H:m') ?? 'N/A' }}</span>
+                            <span
+                                class="text-neutral-500">{{ $transaction['updated_at']->format('H:m') ?? 'N/A' }}</span>
                         </p>
                     </div>
                 @endif

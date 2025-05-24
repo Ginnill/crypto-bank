@@ -12,10 +12,10 @@ Route::get('/register', Page\Register::class)->middleware(['guest', 'throttle:10
 // Rotas protegidas por login
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/', Page\Dashboard::class)->name('dashboard');
-    Route::get('/saque', Page\Withdraw::class)->name('withdraw');
+    Route::get('/send', Page\Withdraw::class)->name('send');
     Route::get('/deposito', Page\Deposit::class)->name('deposit');
     Route::get('/moedas', Page\ChooseCoin::class)->name('coins');
-    Route::get('/convert', Page\SwapCoin::class)->name('swap');
+    // Route::get('/convert', Page\SwapCoin::class)->name('swap');
     Route::get('/profile', Page\Profile::class)->name('profile');
     Route::get('/transactions', Page\Transaction::class)->name('transactions');
     Route::fallback(Page\NotFound::class)->name('404');

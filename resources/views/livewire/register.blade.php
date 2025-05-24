@@ -2,7 +2,10 @@
     <div class="container mx-auto">
         <div class="flex justify-center items-center h-screen">
             <div class="w-full max-w-sm p-6">
-                <h2 class="text-2xl font-bold text-center mb-6">Register</h2>
+                <h1 class="text-4xl font-normal text-center font-stretch-extra-expanded tracking-widest uppercase mb-3">
+                    Sofy Pay
+                </h1>
+                <p class="text-center mb-6">Fill out the form to register</p>
                 <form wire:submit.prevent="register" class="flex flex-col gap-5">
                     <div class="">
                         <label for="name" class="block mb-3">Name</label>

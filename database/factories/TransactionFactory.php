@@ -29,6 +29,8 @@ class TransactionFactory extends Factory
             'hash' => fake()->sha256(),
             'network' => fake()->randomElement(['pol', 'trx', 'eth']),
             'fee' => fake()->randomFloat(2, 0, 100),
+            'created_at' => fake()->dateTimeBetween('-1 year', 'now'),
+            'updated_at' => fake()->dateTimeBetween('-1 year', 'now'),
         ];
     }
 }

@@ -16,11 +16,17 @@
                     <span class="cripto-tools border-white">+</span>
                     Deposit
                 </a>
-                <a wire:navigate href="{{ route('withdraw') }}" class="box-cripto-tools">
-                    <span class="cripto-tools">-</span>
-                    Withdraw
+                <a wire:navigate href="{{ route('send') }}" class="box-cripto-tools">
+                    <span class="cripto-tools">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-send" viewBox="0 0 16 16">
+                            <path
+                                d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576zm6.787-8.201L1.591 6.602l4.339 2.76z" />
+                        </svg>
+                    </span>
+                    Send
                 </a>
-                <a wire:navigate href="{{ route('deposit') }}" class="box-cripto-tools">
+                <a wire:navigate href="{{ route('coins') }}" class="box-cripto-tools">
                     <span class="cripto-tools">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                             class="bi bi-wallet2" viewBox="0 0 16 16">
@@ -29,16 +35,6 @@
                         </svg>
                     </span>
                     Wallet
-                </a>
-                <a wire:navigate href="/moedas" class="box-cripto-tools">
-                    <span class="cripto-tools">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                            class="bi bi-toggles" viewBox="0 0 16 16">
-                            <path
-                                d="M4.5 9a3.5 3.5 0 1 0 0 7h7a3.5 3.5 0 1 0 0-7zm7 6a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5m-7-14a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5m2.45 0A3.5 3.5 0 0 1 8 3.5 3.5 3.5 0 0 1 6.95 6h4.55a2.5 2.5 0 0 0 0-5zM4.5 0h7a3.5 3.5 0 1 1 0 7h-7a3.5 3.5 0 1 1 0-7" />
-                        </svg>
-                    </span>
-                    Converter
                 </a>
                 <a wire:navigate href="{{ route('transactions') }}" class="box-cripto-tools">
                     <span class="cripto-tools">
@@ -52,6 +48,16 @@
                         </svg>
                     </span>
                     History
+                </a>
+                <a wire:navigate href="{{ route('profile') }}" class="box-cripto-tools">
+                    <span class="cripto-tools">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-person" viewBox="0 0 16 16">
+                            <path
+                                d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z" />
+                        </svg>
+                    </span>
+                    Profile
                 </a>
             </div>
 
@@ -141,7 +147,10 @@
                         @if ($walletCoin['coin'] == $coin['coin'])
                             <div
                                 class="grid gap-2 border-2 border-neutral-700 hover:border-green-600/70 transition py-5 px-7 rounded-3xl">
-                                <h2 class="text-xl font-medium">$ {{ $coin['coin'] ?? 'N/A' }}</h2>
+                                <h2 class="text-xl font-medium">$ {{ $coin['coin'] ?? 'N/A' }}
+                                    <span class="text-[13px] italic text-neutral-500">| chain:
+                                        {{ $walletCoin['network'] }}</span>
+                                </h2>
                                 <p class="text-2xl md:text-3xl lg:text-3xl font-bold">{{ $coin['balance'] ?? 0 }}</p>
                                 <p class="text-neutral-400 text-sm">={{ $coin['balance'] ?? 0 }} USD</p>
                             </div>
@@ -153,7 +162,10 @@
                     @if (!in_array($walletCoin['coin'], $saveCrypto))
                         <div
                             class="grid gap-2 border-2 border-neutral-700 hover:border-green-600/70 transition py-5 px-7 rounded-3xl">
-                            <h2 class="text-xl font-medium">$ {{ $walletCoin['coin'] ?? 'N/A' }}</h2>
+                            <h2 class="text-xl font-medium">$ {{ $walletCoin['coin'] ?? 'N/A' }}
+                                <span class="text-[13px] italic text-neutral-500">| chain:
+                                    {{ $walletCoin['network'] }}</span>
+                            </h2>
                             <p class="text-2xl md:text-3xl lg:text-3xl font-bold">0</p>
                             <p class="text-neutral-400 text-sm">=0 USD</p>
                         </div>

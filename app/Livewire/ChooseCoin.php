@@ -10,22 +10,22 @@ use Illuminate\Support\Facades\Session;
 
 class ChooseCoin extends Component
 {
-    public $coins = [], $address, $network, $wallets, $networks = [];
+    public $coins = [], $address, $network, $wallets, $networks = [], $coinChains = [], $message;
 
     public function mount()
     {
         $this->networks = [
-            'BTC' => 'Bitcoin',
-            'ETH' => 'Ethereum',
-            'SOL' => 'Solana',
-            'TRX' => 'Tron',
-            'USDT' => 'Tether',
-            'DOGE' => 'Doge',
+            'BTC' => ['btc'],
+            'ETH' => ['eth'],
+            'SOL' => ['sol'],
+            'TRX' => ['trx'],
+            'USDT' => ['eth', 'trx', 'matic'],
+            'DOGE' => ['doge'],
         ];
 
         $this->wallets = Auth::user()
             ->wallets() // ou ->wallet se for hasMany
-            ->pluck('coin')
+            ->pluck('network', 'coin')
             ->toArray();
     }
 
@@ -33,10 +33,27 @@ class ChooseCoin extends Component
     {
         $wallet = new BrasilBitcoinController();
         $response = [];
-        foreach ($this->coins as $key => $coin) {
-            $wallet->createWallet($coin);
-            $response[] = $coin;
+
+        foreach ($this->coins as $item) {
+            // Separar "btc:btc" em ['btc', 'btc']
+            [$coin, $network] = explode(':', $item);
+
+            $wallet->createWallet($coin, $network); // passa os dois valores corretamente
+            $response[] = ['coin' => $coin, 'network' => $network];
         }
+
+        $this->message = 'Wallets created successfully';
+        $this->reset('coins');
+
+        $this->getWallets();
+    }
+
+    public function getWallets()
+    {
+        $this->wallets = Auth::user()
+            ->wallets() // ou ->wallet se for hasMany
+            ->pluck('network', 'coin')
+            ->toArray();
     }
 
     public function render()

@@ -29,6 +29,7 @@ class Dashboard extends Component
         $this->wallets = Auth::user()->wallets->map(function ($coin) {
             return [
                 'coin' => $coin->coin,
+                'network' => $coin->network,
             ];
         })->toArray();
 

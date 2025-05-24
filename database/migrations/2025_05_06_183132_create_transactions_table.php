@@ -17,7 +17,7 @@ return new class extends Migration
             $table->decimal('amount', 20, 8)->index();
             $table->string('coin', 15)->default('USDT');
             $table->string('transaction_type', 10)->default('credit'); // e.g., 'credit', 'debit'
-            $table->string('status', 12); // e.g., 'pending', 'completed', 'failed'
+            $table->string('status', 12); // e.g., 'pending|processing', 'completed', 'failed'
             $table->string('address', 255)->nullable()->index(); // Optional wallet code
             $table->string('hash')->nullable(); // Optional transaction hash
             $table->string('network', 20)->nullable(); // Optional network code

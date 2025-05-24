@@ -36,7 +36,7 @@
                                 class="h-[35px] group-hover:bg-green-500 w-[35px] bg-neutral-400 transition font-regular text-xl text-black flex items-center justify-center rounded-full">
                                 {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                             </p>
-                            <span class="text-neutral-400 group-hover:text-white transition">{{ auth()->user()->name }}</span>
+                            <span class="text-neutral-400 group-hover:text-white max-sm:hidden transition">{{ auth()->user()->name }}</span>
                         </a>
                     </li>
                 </ul>

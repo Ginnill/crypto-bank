@@ -41,6 +41,9 @@ class Register extends Component
                 'terms' => true,
             ]);
 
+            $this->reset(['name', 'email', 'password', 'password_confirmation', 'terms']);
+            $this->message = 'User registered successfully!';
+
             event(new Registered($user));
 
             Auth::login($user);

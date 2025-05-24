@@ -53,7 +53,7 @@
                     @endif
 
                     @if (isset($message))
-                        <span class="bg-green-600 rounded-lg py-1 px-4 block text-center mb-0">{{ $message ?? '' }}
+                        <span class="bg-neutral-200 text-black rounded-lg py-1 px-4 block text-center mb-0">{{ $message ?? '' }}
                         </span>
                     @endif
                     <button type="submit" class="w-full flex gap-2 justify-center items-center"

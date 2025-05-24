@@ -54,7 +54,8 @@ class Register extends Component
                 return redirect()->route('login')->with('message', 'Account created successfully! Please login.');
             }
         } catch (\Throwable $e) {
-            $this->message = 'Erro ao registrar usuário.';
+            $this->reset(['name', 'email', 'password', 'password_confirmation', 'terms']);
+            $this->message = 'error creating user';
             logger()->error('Erro no cadastro: ' . $e->getMessage());
         }
     }

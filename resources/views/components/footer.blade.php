@@ -1,4 +1,4 @@
-@if (auth()->check() && auth()->user()->hasVerifiedEmail())
+@if (auth()->check() /*&& auth()->user()->hasVerifiedEmail()*/)
     <footer class="mt-25 pr-5">
         <div class="flex justify-end items-center">
             <div>

@@ -1,4 +1,4 @@
-@if (auth()->check() && auth()->user()->hasVerifiedEmail())
+@if (auth()->check() /*&& auth()->user()->hasVerifiedEmail()*/)
     <header id="main-header" class="py-10 sticky">
         <div class="container mx-auto px-5 flex justify-between items-center">
             <p class="text-sm font-bold flex items-center gap-2">

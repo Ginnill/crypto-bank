@@ -48,11 +48,12 @@ class Register extends Component
             $this->reset(['name', 'email', 'password', 'password_confirmation', 'terms']);
             $this->message = 'User registered successfully!';
 
-            event(new Registered($user));
+            // event(new Registered($user));
 
             Auth::login($user);
-            Session::flash('message', 'Email Verification Link Sent!');
-            return redirect()->route('verification.notice');
+            // Session::flash('message', 'Email Verification Link Sent!');
+            // return redirect()->route('verification.notice');
+            return redirect()->route('dashboard');
 
             if (Auth::user()->hasVerifiedEmail()) {
                 return redirect()->route('login')->with('message', 'Account created successfully! Please login.');

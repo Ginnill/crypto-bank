@@ -24,7 +24,7 @@
 
 <body>
     <div class="flex flex-row min-h-screen gap-5 py-5">
-        @if (auth()->check() && auth()->user()->hasVerifiedEmail())
+        @if (auth()->check() /*&& auth()->user()->hasVerifiedEmail()*/)
             <x-aside-navigation />
         @endif
         <div class="flex-1 flex flex-col justify-between">

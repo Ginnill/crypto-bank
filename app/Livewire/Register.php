@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
 use Livewire\Component;
+use Illuminate\Support\Facades\DB;
 
 class Register extends Component
 {
@@ -34,12 +35,15 @@ class Register extends Component
         }
 
         try {
+
+            DB::beginTransaction();
             $user = User::create([
                 'name' => $this->name,
                 'email' => $this->email,
                 'password' => Hash::make($this->password),
                 'terms' => true,
             ]);
+            DB::commit();
 
             $this->reset(['name', 'email', 'password', 'password_confirmation', 'terms']);
             $this->message = 'User registered successfully!';
@@ -54,6 +58,7 @@ class Register extends Component
                 return redirect()->route('login')->with('message', 'Account created successfully! Please login.');
             }
         } catch (\Throwable $e) {
+            DB::rollBack();
             $this->reset(['name', 'email', 'password', 'password_confirmation', 'terms']);
             $this->message = 'error creating user';
             logger()->error('Erro no cadastro: ' . $e->getMessage());

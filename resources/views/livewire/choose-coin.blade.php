@@ -33,20 +33,24 @@
                 @endforeach
             </div>
 
-            @if ($message)
-                <p class="text-green-600 text-center mt-3">{{ $message }}</p>
+            @if ($message || $end)
+                <p class="{{ $message ? 'text-green-600' : 'text-neutral-300' }} text-center mt-3">
+                    {{ $message ?? $end }}
+                </p>
             @endif
 
-            <button type="submit" class="w-full mt-5 flex items-center gap-5 justify-center">
-                salvar
-                <svg xmlns="http://www.w3.org/2000/svg" wire:target='createWallet' width="20" height="20"
-                    wire:loading.class.remove="hidden" wire:target='login' fill="currentColor"
-                    class="bi bi-arrow-clockwise animate-spin hidden" viewBox="0 0 16 16">
-                    <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z" />
-                    <path
-                        d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466" />
-                </svg>
-            </button>
+            @if (!$end)
+                <button type="submit" class="w-full mt-5 flex items-center gap-5 justify-center">
+                    salvar
+                    <svg xmlns="http://www.w3.org/2000/svg" wire:target='createWallet' width="20" height="20"
+                        wire:loading.class.remove="hidden" wire:target='login' fill="currentColor"
+                        class="bi bi-arrow-clockwise animate-spin hidden" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z" />
+                        <path
+                            d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466" />
+                    </svg>
+                </button>
+            @endif
         </form>
     </div>
 </section>

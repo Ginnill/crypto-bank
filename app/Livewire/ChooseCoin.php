@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Session;
 
 class ChooseCoin extends Component
 {
-    public $coins = [], $address, $network, $wallets, $networks = [], $coinChains = [], $message;
+    public $coins = [], $address, $network, $wallets, $networks = [], $coinChains = [], $message, $end;
 
     public function mount()
     {
@@ -28,6 +28,7 @@ class ChooseCoin extends Component
 
     public function createWallet()
     {
+
         $wallet = new BrasilBitcoinController();
         $response = [];
 
@@ -55,6 +56,19 @@ class ChooseCoin extends Component
                 return $group->pluck('network'); // Pluck apenas o 'network' dentro de cada grupo
             })
             ->toArray();
+
+        // Verifica se todas as carteiras já foram criadas usando every
+        $allExist = collect($this->networks)
+            ->every(function ($chains, $coin) {
+                $walletChains = (array) ($this->wallets[$coin] ?? []);
+                return collect($chains)
+                    ->every(fn($chain) => in_array($chain, $walletChains));
+            });
+
+        if ($allExist) {
+            $this->reset(['message', 'end']);
+            $this->end = "All wallets have already been created.";
+        }
     }
 
     public function render()

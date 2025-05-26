@@ -40,10 +40,6 @@ class Transaction extends Component
         $this->resetPage();
     }
 
-    public function placeholder(array $params = [])
-    {
-        return view('livewire.placeholder.skeleton', $params);
-    }
 
     // Formatando valores
     public function formatAmount($value)
@@ -55,6 +51,11 @@ class Transaction extends Component
     {
         $this->count += $count;
         // $this->resetPage();
+    }
+
+    public function placeholder(array $params = [])
+    {
+        return view('livewire.placeholder.skeleton', $params);
     }
 
     public function render()

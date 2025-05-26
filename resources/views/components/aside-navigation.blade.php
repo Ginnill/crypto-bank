@@ -1,15 +1,15 @@
 <aside id="aside-navigation" class="w-64 p-5 hidden md:block border-r border-r-neutral-700 text-white relative">
-    <div class="fixed w-59 h-full">
-        <button
+    <div class="fixed lg:w-59 h-full">
+        {{-- <button
             class="absolute top-1/2 -right-8 transform -translate-x-1/2 -translate-y-1/2 bg-neutral-700 rounded-full p-2">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" class="bi bi-chevron-left"
                 viewBox="0 0 16 16">
                 <path fill-rule="evenodd"
                     d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0" />
             </svg>
-        </button>
+        </button> --}}
         <div class="flex items-center h-16 border-b border-neutral-700 pl-4">
-            <h1 class="text-2xl font-regular tracking-widest">Sofy Bank</h1>
+            <h1 class="text-xl lg:text-2xl font-regular tracking-widest">Sofy Bank</h1>
         </div>
         <nav class="flex flex-col gap-8 py-4 fixed mt-5">
             <a href="{{ route('dashboard') }}" wire:navigate

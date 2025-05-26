@@ -1,13 +1,26 @@
 <section class="container mx-auto px-5">
     <div class="rounded-2xl border p-5 dark:border-neutral-700 dark:bg-white/[0.03] lg:p-6">
-        <h3 class="mb-5 text-lg font-semibold dark:text-white/90 lg:mb-7">
+        <h3 class="mb-5 text-lg font-semibold flex justify-between dark:text-white/90 lg:mb-7">
             Profile
+
+            <a wire:click="logout"
+                class="text-neutral-300 text-sm flex gap-2 hover:text-white cursor-pointer items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="red"
+                    class="bi bi-escape" viewBox="0 0 16 16">
+                    <path
+                        d="M8.538 1.02a.5.5 0 1 0-.076.998 6 6 0 1 1-6.445 6.444.5.5 0 0 0-.997.076A7 7 0 1 0 8.538 1.02" />
+                    <path
+                        d="M7.096 7.828a.5.5 0 0 0 .707-.707L2.707 2.025h2.768a.5.5 0 1 0 0-1H1.5a.5.5 0 0 0-.5.5V5.5a.5.5 0 0 0 1 0V2.732z" />
+                </svg>
+                Exit
+            </a>
         </h3>
 
         <div class="p-5 mb-6 border rounded-2xl dark:border-neutral-700 lg:p-6">
             <div class="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
                 <div class="flex flex-col items-center w-full gap-6 xl:flex-row">
-                    <p class="w-20 h-20 text-white text-3xl flex items-center bg-neutral-600/40 justify-center border rounded-full dark:border-neutral-700">
+                    <p
+                        class="w-20 h-20 text-white text-3xl flex items-center bg-neutral-600/40 justify-center border rounded-full dark:border-neutral-700">
                         {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                     </p>
                     <div class="order-3 xl:order-2">

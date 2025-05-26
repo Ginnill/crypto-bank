@@ -148,7 +148,7 @@
                             <div
                                 class="grid gap-2 border-2 border-neutral-700 hover:border-green-600/70 transition py-5 px-7 rounded-3xl">
                                 <h2 class="text-xl font-medium">$ {{ $coin['coin'] ?? 'N/A' }}
-                                    <span class="text-[13px] italic text-neutral-500">| chain:
+                                    <span class="text-[13px] italic text-neutral-500 max-sm:block">| chain:
                                         {{ $walletCoin['network'] }}</span>
                                 </h2>
                                 <p class="text-2xl md:text-3xl lg:text-3xl font-bold">{{ $coin['balance'] ?? 0 }}</p>
@@ -163,7 +163,7 @@
                         <div
                             class="grid gap-2 border-2 border-neutral-700 hover:border-green-600/70 transition py-5 px-7 rounded-3xl">
                             <h2 class="text-xl font-medium">$ {{ $walletCoin['coin'] ?? 'N/A' }}
-                                <span class="text-[13px] italic text-neutral-500">| chain:
+                                <span class="text-[13px] italic text-neutral-500 max-sm:block">| chain:
                                     {{ $walletCoin['network'] }}</span>
                             </h2>
                             <p class="text-2xl md:text-3xl lg:text-3xl font-bold">0</p>

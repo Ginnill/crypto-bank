@@ -23,10 +23,7 @@ class ChooseCoin extends Component
             'DOGE' => ['doge'],
         ];
 
-        $this->wallets = Auth::user()
-            ->wallets() // ou ->wallet se for hasMany
-            ->pluck('network', 'coin')
-            ->toArray();
+        $this->getWallets();
     }
 
     public function createWallet()
@@ -52,7 +49,11 @@ class ChooseCoin extends Component
     {
         $this->wallets = Auth::user()
             ->wallets() // ou ->wallet se for hasMany
-            ->pluck('network', 'coin')
+            ->get() // Traga todos os dados
+            ->groupBy('coin') // Agrupe por 'coin'
+            ->map(function ($group) {
+                return $group->pluck('network'); // Pluck apenas o 'network' dentro de cada grupo
+            })
             ->toArray();
     }
 

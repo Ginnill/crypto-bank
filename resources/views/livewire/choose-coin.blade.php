@@ -8,8 +8,9 @@
                 @foreach ($networks as $coin => $chains)
                     @foreach ($chains as $chain)
                         @php
-                            $isAvailable = data_get($this->wallets, $coin, false) != $chain;
-                            $isDisabled = data_get($this->wallets, $coin, false) == $chain;
+                            $chainsInWallet = data_get($this->wallets, $coin, []);
+                            $isDisabled = in_array($chain, $chainsInWallet);
+                            $isAvailable = !$isDisabled;
                         @endphp
 
                         <label @class([
@@ -32,6 +33,9 @@
                 @endforeach
             </div>
 
+            @if ($message)
+                <p class="text-green-600 text-center mt-3">{{ $message }}</p>
+            @endif
 
             <button type="submit" class="w-full mt-5 flex items-center gap-5 justify-center">
                 salvar

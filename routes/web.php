@@ -16,6 +16,7 @@ Route::middleware(['auth'/*, 'verified'*/])->group(function () {
     Route::get('/deposito', Page\Deposit::class)->name('deposit');
     Route::get('/moedas', Page\ChooseCoin::class)->name('coins');
     // Route::get('/convert', Page\SwapCoin::class)->name('swap');
+    Route::get('/recharge', Page\PixRecharge::class)->name('recharge');
     Route::get('/profile', Page\Profile::class)->name('profile');
     Route::get('/transactions', Page\Transaction::class)->name('transactions');
     Route::fallback(Page\NotFound::class)->name('404');

@@ -5,7 +5,7 @@
             <div>
                 <h1 class="max-md:text-center text-4xl font-bold mb-5 hidden md:block">Dashboard</h1>
                 <div class="grid gap-3 max-md:text-center">
-                    <p class="max-md:text-xl">Total Value (USD)</p>
+                    <p class="max-md:text-xl">Total Value (BRL)</p>
                     <p class="text-3xl md:text-3xl lg:text-4xl xl:text-5xl font-bold">$ {{ $totalBalance ?? 0 }}</p>
                 </div>
             </div>
@@ -152,7 +152,7 @@
                                         {{ $walletCoin['network'] }}</span>
                                 </h2>
                                 <p class="text-2xl md:text-3xl lg:text-3xl font-bold">{{ $coin['balance'] ?? 0 }}</p>
-                                <p class="text-neutral-400 text-sm">={{ $coin['balance'] ?? 0 }} USD</p>
+                                <p class="text-neutral-400 text-sm">={{ $coin['balance'] ?? 0 }} BRL</p>
                             </div>
                             @php
                                 $saveCrypto[] = $coin['coin'];
@@ -167,7 +167,7 @@
                                     {{ $walletCoin['network'] }}</span>
                             </h2>
                             <p class="text-2xl md:text-3xl lg:text-3xl font-bold">0</p>
-                            <p class="text-neutral-400 text-sm">=0 USD</p>
+                            <p class="text-neutral-400 text-sm">=0 BRL</p>
                         </div>
                     @endif
                 @empty

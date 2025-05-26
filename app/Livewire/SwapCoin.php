@@ -31,11 +31,6 @@ class SwapCoin extends Component
         $this->message = 'Depósito realizado com sucesso!';
     }
 
-    public function placeholder(array $params = [])
-    {
-        return view('livewire.placeholder.skeleton', $params);
-    }
-
     public function render()
     {
         return view('livewire.swap-coin');

@@ -71,11 +71,6 @@ class ChooseCoin extends Component
         }
     }
 
-    public function placeholder(array $params = [])
-    {
-        return view('livewire.placeholder.skeleton', $params);
-    }
-
     public function render()
     {
         return view('livewire.choose-coin');

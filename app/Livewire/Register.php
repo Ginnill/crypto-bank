@@ -65,12 +65,7 @@ class Register extends Component
             logger()->error('Erro no cadastro: ' . $e->getMessage());
         }
     }
-
-    public function placeholder(array $params = [])
-    {
-        return view('livewire.placeholder.skeleton', $params);
-    }
-
+    
     public function render()
     {
         return view('livewire.register');

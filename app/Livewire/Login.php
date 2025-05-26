@@ -35,11 +35,6 @@ class Login extends Component
         return redirect()->to('/login');
     }
 
-    public function placeholder(array $params = [])
-    {
-        return view('livewire.placeholder.skeleton', $params);
-    }
-
     public function render()
     {
         return view('livewire.login');

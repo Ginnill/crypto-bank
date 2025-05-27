@@ -24,8 +24,8 @@ class PixRecharge extends Component
     {
         try {
             $response = Http::withOptions([
-                'cert'    => storage_path('app/private/ECOMOVI_2.crt'), // crtPath
-                'ssl_key' => storage_path('app/private/ECOMOVI_2.key'), // keyPath
+                'cert'    => storage_path('certs/ECOMOVI_2.crt'), // crtPath
+                'ssl_key' => storage_path('certs/ECOMOVI_2.key'), // keyPath
                 'verify'  => false, // Desabilita verificação SSL (não recomendado em produção)
             ])->asForm()->post(config('services.onz.oauth_url'), [
                 'client_id'     => config('services.onz.contas_client_id'),

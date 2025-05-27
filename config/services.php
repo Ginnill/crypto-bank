@@ -48,6 +48,9 @@ return [
     ],
 
     'onz' => [
+        'oauth_url' => env('ONZ_OAUTH_URL'),
+        'pix_url' => env('ONZ_PIX_URL'),
+        'webhook_url' => env('ONZ_WEBHOOK_URL'),
         'client_id' => env('ONZ_CLIENT_ID'),
         'client_secret' => env('ONZ_CLIENT_SECRET'),
         'pix_key' => env('ONZ_PIX_KEY'),

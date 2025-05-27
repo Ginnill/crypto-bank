@@ -9,7 +9,7 @@
             <input type="number" step="0.01" min="1" wire:model.live="amount" id="amount" class="mb-5 mt-3">
 
             @error('amount')
-                <span class="text-red-500 text-xs">{{ $message }}</span>
+                <span class="text-red-400 text-xs text-center">{{ $message }}</span>
             @enderror
 
             <button type="submit" class="block mx-auto mt-5">
@@ -18,18 +18,18 @@
         </form>
 
         @if ($success)
-            <div class="mt-6 text-green-600 font-semibold">{{ $success }}</div>
+            <div class="mt-6 text-green-600 text-center font-semibold">{{ $success }}</div>
         @endif
 
         @if ($qrCodeImage)
-            <div class="mt-4 flex flex-col items-center">
-                <img src="data:image/png;base64,{{ $qrCodeImage }}" alt="QR Code Pix" class="w-56 h-56" />
-                <div class="mt-2 text-sm text-gray-500">Use seu app bancário para ler o QR Code.</div>
+            <div class="mt-4 flex flex-col text-center items-center">
+                <img src="{{ $qrCodeImage }}" alt="QR Code Pix" class="w-56 h-56 mx-auto" />
+                <div class="mt-2 text-sm text-gray-500">Use your banking app to scan the QR Code.</div>
             </div>
         @endif
 
         @if ($error)
-            <div class="mt-4 text-red-600 font-semibold">{{ $error }}</div>
+            <div class="mt-4 text-red-400 text-center font-semibold">{{ $error }}</div>
         @endif
     </div>
 </section>

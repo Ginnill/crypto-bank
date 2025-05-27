@@ -41,3 +41,6 @@ Livewire::setScriptRoute(function ($handle) {
 
 // api verification
 Route::post('/verify/account', [Controller\VerifyAccountWebhookController::class, 'handle'])->name('api.verify.account');
+
+// api webhook onz
+Route::post('/webhook/pix', [Controller\WebhookPixController::class, 'handle']);

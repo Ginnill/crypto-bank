@@ -23,17 +23,22 @@ class PixRecharge extends Component
     public function getAuth()
     {
         try {
-            $response = Http::asForm()->post(config('services.onz.oauth_url'), [
+            $response = Http::withOptions([
+                'cert'    => storage_path('app/private/ECOMOVI_2.crt'), // crtPath
+                'ssl_key' => storage_path('app/private/ECOMOVI_2.key'), // keyPath
+                'verify'  => false, // Desabilita verificação SSL (não recomendado em produção)
+            ])->asForm()->post(config('services.onz.oauth_url'), [
                 'client_id'     => config('services.onz.contas_client_id'),
                 'client_secret' => config('services.onz.contas_secret_id'),
                 'grant_type'    => 'client_credentials',
                 'scope'         => 'pix.write pix.read',
-            ]);
+            ])->throw()->json();
 
             return $response['access_token'] ?? null;
         } catch (RequestException $e) {
             Log::info('Error getting access token: ' . $e->getMessage());
-            return $e;
+            $this->error = 'Error getting access token. Please try again later.';
+            return $e->getCode(); // Retorna 401 se não autorizado
         }
     }
 
@@ -49,6 +54,13 @@ class PixRecharge extends Component
 
         try {
             $accessToken = $this->getAuth();
+
+            if ($accessToken !== 200) {
+                Log::info('Unauthorized access. Please check your credentials.', [$accessToken]);
+                $this->error = 'Error creating Pix. Please try again later or contact support.';
+                return response()->json(['error' => $this->error], 401);
+            }
+
             $codigoCopiaCola = $this->GeraCopiaCola(config('services.onz.pix_key'), $this->amount, 'SOFY PAY', 'SAO PAULO', 'Recharge');
 
             $response = Http::withToken($accessToken)
@@ -82,12 +94,11 @@ class PixRecharge extends Component
             // Guarde o txid em uma tabela temporária ou log para associar no webhook depois!
 
             $this->registerPixWebhook(); // Registra o webhook para receber notificações de pagamento
-            
+
             return response()->json([
                 'qrCodeImage' => $this->qrCodeImage,
                 'success' => $this->success,
             ]);
-
         } catch (RequestException $e) {
             DB::rollBack();
             $this->error = 'Error creating Pix. Please try again later or contact support.';

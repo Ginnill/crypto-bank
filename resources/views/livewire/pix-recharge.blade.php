@@ -24,7 +24,7 @@
         @if ($qrCodeImage)
             <div class="mt-4 flex flex-col text-center items-center">
                 <img src="{{ $qrCodeImage }}" alt="QR Code Pix" class="w-56 h-56 mx-auto" />
-                <div class="mt-2 text-sm text-gray-500">Use your banking app to scan the QR Code.</div>
+                <div class="mt-2 text-sm text-neutral-500">Use your banking app to scan the QR Code.</div>
             </div>
         @endif
 

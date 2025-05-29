@@ -43,7 +43,7 @@
         <div class="flex {{ $show }} items-center justify-center mt-5">
             <input type="text" id="qrcode_text"
                 class="py-2 rounded-[10px_0_0_10px] border-r-0 px-5 bg-neutral-800 max-w-3xs"
-                value="{{ $copy_and_paste }}" />
+                value="{{ $copy_and_paste }}" disabled />
             <input type="button" id="copy" value="Copy"
                 class="py-2 px-5 bg-green-600 text-white cursor-pointer rounded-[0_10px_10px_0] max-w-20 hover:bg-green-700 transition-colors" />
         </div>

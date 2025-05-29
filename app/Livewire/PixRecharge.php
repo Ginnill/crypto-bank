@@ -129,7 +129,7 @@ class PixRecharge extends Component
                 ]
             );
 
-            $transaction = Auth::user()->transactions()->create([
+            Auth::user()->transactions()->create([
                 'type' => 'recharge',
                 'amount' => $this->amount,
                 'fees' => $fee,
@@ -137,7 +137,6 @@ class PixRecharge extends Component
                 'hash' => $response['txid'] ?? null, // Armazene o código QR
                 'coin' => 'BRL',
             ]);
-            // Opcional — mas se usar Redis, facilita job rápido!
             DB::commit();
             // Guarde o txid em uma tabela temporária ou log para associar no webhook depois!
 

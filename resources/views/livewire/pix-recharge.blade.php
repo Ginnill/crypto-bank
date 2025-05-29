@@ -13,8 +13,15 @@
                 <span class="text-red-400 text-xs text-center">{{ $message }}</span>
             @enderror
 
-            <button type="submit" class="block mx-auto mt-5">
+            <button type="submit" class="flex gap-3 items-center justify-center mx-auto mt-5">
                 Gerar QR Code Pix
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" wire:target='generateQrCode' wire:loading.class.remove="hidden"
+                    wire:target='login' fill="currentColor" class="bi bi-arrow-clockwise animate-spin hidden"
+                    viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z" />
+                    <path
+                        d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466" />
+                </svg>
             </button>
         </form>
 
@@ -40,7 +47,8 @@
             <input type="button" id="copy" value="Copy"
                 class="py-2 px-5 bg-green-600 text-white cursor-pointer rounded-[0_10px_10px_0] max-w-20 hover:bg-green-700 transition-colors" />
         </div>
-        <p class="text-center {{ $show }} mt-3 text-neutral-500 text-sm" id="copy-success">Expires in 5 minutes</p>
+        <p class="text-center {{ $show }} mt-3 text-neutral-500 text-sm" id="copy-success">Expires in 5 minutes
+        </p>
         <p class="text-center {{ $show }} mt-3 text-green-500" id="copy-success"></p>
 
         @if ($error)

@@ -5,8 +5,8 @@
             <div>
                 <h1 class="max-md:text-center text-4xl font-bold mb-5 hidden md:block">Dashboard</h1>
                 <div class="grid gap-3 max-md:text-center">
-                    <p class="max-md:text-xl">Total Value (BRL)</p>
-                    <p class="text-3xl md:text-3xl lg:text-4xl xl:text-5xl font-bold">$ {{ $totalBalance ?? 0 }}</p>
+                    <p class="max-md:text-xl">Total Value</p>
+                    <p class="text-3xl md:text-3xl lg:text-4xl xl:text-5xl font-bold">R$ {{ $totalBalance ?? 0 }}</p>
                 </div>
             </div>
 

@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;
@@ -88,7 +89,7 @@ class PixRecharge extends Component
 
             $dataInvoice = [
                 "calendario" => [
-                    "expiracao" => 86400
+                    "expiracao" => 300
                 ],
                 "valor" => [
                     "original" => $this->amount
@@ -111,7 +112,7 @@ class PixRecharge extends Component
             $this->success = "Scan the QR code to top up your balance.";
 
             $fee = Auth::user()->userFees()->exists() ? Auth::user()->userFees->pix : 0;
-            
+
             if (($this->amount - $fee) <= 0) {
                 $this->error = 'The amount after fees must be greater than zero.';
                 return response()->json(['error' => $this->error], 422);
@@ -128,7 +129,7 @@ class PixRecharge extends Component
                 ]
             );
 
-            Auth::user()->transactions()->create([
+            $transaction = Auth::user()->transactions()->create([
                 'type' => 'recharge',
                 'amount' => $this->amount,
                 'fees' => $fee,
@@ -136,6 +137,7 @@ class PixRecharge extends Component
                 'hash' => $response['txid'] ?? null, // Armazene o código QR
                 'coin' => 'BRL',
             ]);
+            // Opcional — mas se usar Redis, facilita job rápido!
             DB::commit();
             // Guarde o txid em uma tabela temporária ou log para associar no webhook depois!
 

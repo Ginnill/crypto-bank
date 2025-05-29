@@ -40,6 +40,7 @@
             <input type="button" id="copy" value="Copy"
                 class="py-2 px-5 bg-green-600 text-white cursor-pointer rounded-[0_10px_10px_0] max-w-20 hover:bg-green-700 transition-colors" />
         </div>
+        <p class="text-center {{ $show }} mt-3 text-neutral-500 text-sm" id="copy-success">Expires in 5 minutes</p>
         <p class="text-center {{ $show }} mt-3 text-green-500" id="copy-success"></p>
 
         @if ($error)

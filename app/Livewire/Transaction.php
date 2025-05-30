@@ -57,7 +57,7 @@ class Transaction extends Component
     {
         $transactions =
             Auth::user()->transactions()
-            ->where('status', 'completed')
+            // ->where('status', 'completed')
             ->when($this->type, fn($q) => $q->where('transaction_type', $this->type))
             ->when($this->date === 'week', fn($q) => $q->where('updated_at', '>=', now()->subWeek()))
             ->when($this->date === 'month', fn($q) => $q->where('updated_at', '>=', now()->subMonth()))

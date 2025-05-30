@@ -48,7 +48,7 @@
     }
 
     .filter-history {
-        @apply bg-transparent border border-neutral-600 rounded-full hover:bg-neutral-300 hover:text-black px-5 py-1 text-[16px] font-normal text-white;
+        @apply bg-transparent max-sm:text-sm max-sm:px-3 border border-neutral-600 rounded-full hover:bg-neutral-300 hover:text-black px-5 py-1 text-[16px] font-normal text-white;
     }
 
     .active-filter {

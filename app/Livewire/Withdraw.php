@@ -14,7 +14,9 @@ class Withdraw extends Component
 
     public function mount()
     {
-        $this->wallets = Auth::user()->wallets->unique('coin')
+        $this->wallets = Auth::user()->wallets
+            ->whereNotIn('coin', ['BRL'])
+            ->unique('coin')
             ->map(function ($wallet) {
                 return [
                     'coin' => $wallet->coin,

@@ -1,10 +1,10 @@
 <section class="container mx-auto h-full px-5">
     <h2 class="font-bold text-center text-5xl mb-5">$ {{ $totalBalance }}</h2>
 
-    @if ($transactions->isNotEmpty())
+{{--    @if ($transactions->isNotEmpty())--}}
         <p class="text-center mb-5 text-neutral-500 italic text-sm">You can filter by both Date and Type simultaneously
         </p>
-        <div class="flex overflow-hidden justify-center items-center mb-5 gap-5">
+        <div class="flex overflow-hidden justify-center items-center mb-5 gap-3 sm:gap-5">
             <button wire:click="resetFilters" @class(['filter-history', 'active-filter' => $all])>
                 All
             </button>
@@ -19,6 +19,7 @@
             <button wire:click="updateDate('month')" @class([
                 'filter-history',
                 'active-filter bg-neutral-800 text-white' => $date === 'month',
+                'max-sm:hidden'
             ])>
                 Last 30 days
             </button>
@@ -31,14 +32,14 @@
                 Withdraw
             </button>
         </div>
-    @endif
+{{--    @endif--}}
     <div class="rounded-2xl border p-5 dark:border-neutral-700 lg:p-6">
         <div class="grid gap-5 {{ blank($transactions) ? '' : 'pr-7' }}">
             @forelse ($transactions as $transaction)
                 @if ($transaction['transaction_type'] == 'credit')
                     <div
                         class="flex justify-between gap-3 {{ !$loop->first ? 'border-t border-neutral-800 pt-5' : '' }}">
-                        <div class="flex flex-3/4 gap-3">
+                        <div class="flex flex-3/4 gap-3 items-center">
                             <p
                                 class="grid content-center justify-center bg-green-500/30 w-[40px] h-[40px] rounded-full">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
@@ -54,6 +55,14 @@
                                 <span class="text-neutral-400 text-sm">$
                                     {{ $this->formatAmount($transaction['amount'] ?? 0) }}</span>
                                 <span class="text-neutral-400 text-xs">{{ $transaction['coin'] ?? 'N/A' }}</span>
+                            </p>
+                            @php
+                                $color = $class = $transaction['status'] == 'canceled' ? 'text-red-500' :
+                                ($transaction['status'] == 'pending' ? 'text-yellow-500' : 'text-green-500')
+                            @endphp
+                            <p class="{{$color}} text-sm border-l pl-3 border-l-neutral-600 text-right">
+                                <span class="text-neutral-500">status:</span>
+                                <span class="italic">{{$transaction['status']}}</span>
                             </p>
                         </div>
                         <p class="text-neutral-400 text-right">
@@ -82,6 +91,14 @@
                                 <span class="text-neutral-400 text-sm">$
                                     {{ $this->formatAmount($transaction['amount'] ?? 0) }}</span>
                                 <span class="text-neutral-400 text-xs">{{ $transaction['coin'] ?? 'N/A' }}</span>
+                            </p>
+                            @php
+                                $color = $class = $transaction['status'] == 'canceled' ? 'text-red-500' :
+                                ($transaction['status'] == 'pending' ? 'text-yellow-500' : 'text-green-500')
+                            @endphp
+                            <p class="{{$color}} text-sm border-l pl-3 border-l-neutral-600 text-right">
+                                <span class="text-neutral-500">status:</span>
+                                <span class="italic">{{$transaction['status']}}</span>
                             </p>
                         </div>
                         <p class="text-neutral-400 text-right">

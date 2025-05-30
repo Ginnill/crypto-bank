@@ -7,7 +7,7 @@
                     class="bg-neutral-700/30 shadow-md max-w-2xl mx-auto rounded-xl px-8 pt-6 pb-8">
                     <div class="mb-4 grid gap-3">
                         <label for="amount" class="block">Coin</label>
-                        <select {{ blank($wallets) ? 'disabled' : '' }} id="wallet" wire:model.live="coin" 
+                        <select {{ blank($wallets) ? 'disabled' : '' }} id="wallet" wire:model.live="coin"
                         class="{{ blank($wallets) ? 'opacity-30' : '' }} w-full" required>
                             <option value="">Select a coin</option>
                             @foreach ($wallets as $coins)
@@ -67,10 +67,10 @@
                             'text-green-500' => $message,
                             'text-sm my-4 text-center',
                         ])>
-                            {{ $message ? $message : $error }}
+                            {{ $message ?? $error }}
                         </p>
                     @endif
-                    <button type="submit" class="w-full mt-5">Sacar</button>
+                    <button type="submit" class="w-full mt-5">Send</button>
                 </form>
             </div>
         </div>

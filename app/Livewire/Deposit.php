@@ -22,7 +22,9 @@ class Deposit extends Component
 
     public function mount()
     {
-        $this->wallets = Auth::user()->wallets->map(function ($coin) {
+        $this->wallets = Auth::user()->wallets
+            ->whereNotIn('coin', ['BRL'])
+            ->map(function ($coin) {
             return [
                 'coin' => $coin->coin,
             ];

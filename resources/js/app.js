@@ -1,10 +1,11 @@
 import './bootstrap';
+import '../css/app.css';
 import snsWebSdk from '@sumsub/websdk';
 
 document.addEventListener('livewire:init', () => {
     function launchWebSdk(accessToken) {
         console.log("launchWebSdk", accessToken);
-        
+
         let snsWebSdkInstance = snsWebSdk
             .init(
                 accessToken,

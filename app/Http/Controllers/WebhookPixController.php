@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use App\Models\Transaction;
+use Illuminate\Support\Facades\Session;
 
 class WebhookPixController extends Controller
 {
@@ -21,13 +22,12 @@ class WebhookPixController extends Controller
             $amount = $data['payment']['amount'] ?? 0;
 
             // Validação: você pode conferir se já registrou esse Pix antes (idempotency)
-            $transaction = Transaction::where('end_to_end_id', $endToEndId)->exists();
+            $transaction = Transaction::where('hash', $txId)->exists();
 
             if ($transaction) {
                 Transaction::where('end_to_end_id', $endToEndId)->update([
                     'status' => 'completed',
-                    'amount' => $amount,
-                    'txid' => $txId,
+                    'hash' => $endToEndId,
                 ]);
 
                 Log::info('Pix já registrado, atualizado!', [
@@ -36,6 +36,8 @@ class WebhookPixController extends Controller
                     'amount' => $amount
                 ]);
             }
+
+            Session::flash('pix', 'Pix received successfully!');
 
             return response()->json(['success' => true]);
         }

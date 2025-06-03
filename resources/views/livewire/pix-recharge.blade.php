@@ -54,6 +54,10 @@
         @if ($error)
             <div class="mt-4 text-red-400 text-center font-semibold">{{ $error }}</div>
         @endif
+
+        @if (session('pix'))
+            <div class="mt-4 text-green-500 text-center font-semibold">{{ session('pix') }}</div>
+        @endif
     </div>
 
     <script>

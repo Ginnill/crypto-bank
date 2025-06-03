@@ -13,6 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->validateCsrfTokens(except: [
             'verify/account',
+            'webhook/api'
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+
 // use chillerlan\QRCode\QRCode;
 // use chillerlan\QRCode\QROptions;
 use Endroid\QrCode\QrCode;
@@ -22,16 +23,18 @@ class PixRecharge extends Component
     public $error, $success;
 
 
-    public function certHeader()
+    private function certHeader($type = 'cashin')
     {
+        $path = $type == "cashin" ? 'certs/' : 'certs/cashout/';
+
         return [
-            'cert'    => storage_path('certs/ECOMOVI_2.crt'), // crtPath
-            'ssl_key' => storage_path('certs/ECOMOVI_2.key'), // keyPath
-            'verify'  => false, // Desabilita verificação SSL (não recomendado em produção)
+            'cert' => storage_path($path . 'ECOMOVI_2.crt'), // crtPath
+            'ssl_key' => storage_path($path . 'ECOMOVI_2.key'), // keyPath
+            'verify' => false, // disable ssl
         ];
     }
 
-    public function createQrCodeImage($qrCode)
+    private function createQrCodeImage($qrCode)
     {
         $qrCode = new QrCode($qrCode);
         $qrCode->getSize();
@@ -42,14 +45,16 @@ class PixRecharge extends Component
         return $base64;
     }
 
-    public function getAuth()
+    private function getAuth($type = 'cashin')
     {
+        $url = $type == "cashin" ? config('services.onz.oauth_url') : config('services.onz.cashout_oauth_url');;
+
         try {
             $response = Http::withOptions($this->certHeader())
-                ->asForm()->post(config('services.onz.oauth_url'), [
-                    'client_id'     => config('services.onz.contas_client_id'),
+                ->asForm()->post($url, [
+                    'client_id' => config('services.onz.contas_client_id'),
                     'client_secret' => config('services.onz.contas_secret_id'),
-                    'grant_type'    => 'client_credentials',
+                    'grant_type' => 'client_credentials',
                     // 'scope'         => 'pix.write pix.read',
                 ])->throw()->json();
 
@@ -83,9 +88,6 @@ class PixRecharge extends Component
 
             $accessToken = data_get($accessToken, 'access_token');
 
-
-            // $codigoCopiaCola = $this->GeraCopiaCola(config('services.onz.pix_key'), $this->amount, 'SOFY PAY', 'SAO PAULO', 'Recharge');
-
             $dataInvoice = [
                 "calendario" => [
                     "expiracao" => 300
@@ -99,7 +101,7 @@ class PixRecharge extends Component
 
             $response = Http::withToken($accessToken)
                 ->withHeaders([
-                    'x-idempotency-key' => (string) Str::uuid(),
+                    'x-idempotency-key' => (string)Str::uuid(),
                     'Content-Type: application/json', // Define o tipo de conteúdo como JSON
                 ])
                 ->withOptions($this->certHeader())
@@ -136,10 +138,18 @@ class PixRecharge extends Component
                 'hash' => $response['txid'] ?? null, // Armazene o código QR
                 'coin' => 'BRL',
             ]);
-            DB::commit();
             // Guarde o txid em uma tabela temporária ou log para associar no webhook depois!
 
             // $this->registerPixWebhook(); // Registra o webhook para receber notificações de pagamento
+
+            // Cashout Pix
+            $pixResponse = $this->cashoutPix();
+
+            if ($pixResponse == 'error'){
+                throw new \Exception('Erro ao realizar o pagamento. Tente novamente mais tarde.');
+            }
+
+            DB::commit();
 
             return response()->json([
                 'qrCodeImage' => $this->qrCodeImage,
@@ -152,6 +162,51 @@ class PixRecharge extends Component
             return response()->json([
                 'error' => 'Erro ao gerar QR Code Pix: ' . $e->getMessage(),
             ], 500);
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            $this->error = 'Error creating Pix. Please try again later or contact support.';
+            return response()->json([
+                'error' => 'Erro ao gerar QR Code Pix: ' . $e->getMessage(),
+            ]);
+        }
+    }
+
+    private function cashoutPix()
+    {
+        $cashoutToken = $this->getAuth('cashout');
+
+        if (blank(data_get($cashoutToken, 'access_token'))) {
+            Log::info('Unauthorized access. Please check your credentials.', [$cashoutToken]);
+            $this->error = 'Error creating Pix. Please try again later or contact support.';
+            return response()->json(['error' => $this->error], 401);
+        }
+
+        $cashoutToken = data_get($cashoutToken, 'access_token');
+
+        $cashoutInvoice = [
+            "pixKey" => config('services.onz.pix_key'),
+            "payment" => [
+                "currency" => "BRL",
+                "amount" => $this->amount
+            ],
+        ];
+
+        try {
+            Http::withToken($cashoutToken)
+                ->withHeaders([
+                    'x-idempotency-key' => (string)Str::uuid(),
+                    'Content-Type: application/json', // Define o tipo de conteúdo como JSON
+                ])
+                ->withOptions($this->certHeader('cashout'))
+                ->post(config('services.onz.cashout_url'), $cashoutInvoice)
+                ->throw()->json();
+
+            Log::info('Cashout completed');
+
+            return 'success';
+        } catch (RequestException $e) {
+            Log::info('Cashout failed', [$e->getMessage()]);
+            return 'error';
         }
     }
 

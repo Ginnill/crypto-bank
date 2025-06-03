@@ -1,4 +1,4 @@
-<aside id="mobile-menu" class="p-3 pb-7 fixed z-10 w-full bottom-0 bg-neutral-950/20 backdrop-blur-3xl md:hidden shadow-[0px_10px_10px_8px_#ffffff1c]">
+<aside id="mobile-menu" class="p-3 pb-7 fixed z-10 w-full bottom-0 bg-neutral-950/70 border-t border-t-neutral-700 backdrop-blur-3xl md:hidden shadow-[0px_10px_10px_8px_#ffffff1c]">
     <nav class="flex items-center gap-3 overflow-x-auto justify-center">
         <a href="{{ route('dashboard') }}" wire:navigate wire:current.exact="text-white font-bold"
             class="text-neutral-400 flex flex-col text-sm gap-2 transition-colors items-center px-4">

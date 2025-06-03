@@ -50,6 +50,8 @@ return [
     'onz' => [
         'oauth_url' => env('ONZ_OAUTH_URL'),
         'pix_url' => env('ONZ_PIX_URL'),
+        'cashout_oauth_url' => env('ONZ_CASHOUT_OAUTH_URL'),
+        'cashout_url' => env('ONZ_CASHOUT_URL'),
         'webhook_url' => env('ONZ_WEBHOOK_URL'),
         'client_id' => env('ONZ_CLIENT_ID'),
         'client_secret' => env('ONZ_CLIENT_SECRET'),

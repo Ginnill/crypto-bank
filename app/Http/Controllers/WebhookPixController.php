@@ -43,8 +43,10 @@ class WebhookPixController extends Controller
 
             $chashoutResponse = $this->cashoutPix($amount);
 
-            if ($chashoutResponse == 'error')
+            if ($chashoutResponse == 'error') {
                 Log::info('error create cashout');
+                return response()->json(['error create cashout' => true], 400);
+            }
 
 
             return response()->json(['success' => true]);
@@ -52,7 +54,7 @@ class WebhookPixController extends Controller
 
         // Qualquer outro evento, apenas registre
         Log::info('Webhook Pix recebido mas não processado!', $request->all());
-        return response()->json(['received but not processed' => true]);
+        return response()->json(['received but not processed' => true], 400);
     }
 
     private function getAuth()

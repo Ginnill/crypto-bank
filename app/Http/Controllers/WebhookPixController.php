@@ -41,15 +41,17 @@ class WebhookPixController extends Controller
             //     'amount' => $amount
             // ]);
 
-            $this->cashoutPix($amount);
+            $chashoutResponse = $this->cashoutPix($amount);
 
-            Session::flash('pix', 'Pix received successfully!');
+            if ($chashoutResponse == 'error')
+                Log::info('error create cashout');
+
 
             return response()->json(['success' => true]);
         }
 
         // Qualquer outro evento, apenas registre
-        Log::warning('Webhook Pix recebido mas não processado!', $request->all());
+        Log::info('Webhook Pix recebido mas não processado!', $request->all());
         return response()->json(['received but not processed' => true]);
     }
 
@@ -60,8 +62,8 @@ class WebhookPixController extends Controller
         try {
             $response = Http::withOptions($this->certHeader())
                 ->asForm()->post($url, [
-                    'client_id' => config('services.onz.contas_client_id'),
-                    'client_secret' => config('services.onz.contas_secret_id'),
+                    'client_id' => config('services.onz.client_id'),
+                    'client_secret' => config('services.onz.client_secret'),
                     'grant_type' => 'client_credentials',
                     // 'scope'         => 'pix.write pix.read',
                 ])->throw()->json();
@@ -96,7 +98,7 @@ class WebhookPixController extends Controller
         $cashoutToken = data_get($cashoutToken, 'access_token');
 
         $cashoutInvoice = [
-            "pixKey" => config('services.onz.pix_key'),
+            "pixKey" => config('services.onz.pix_trade'),
             "payment" => [
                 "currency" => "BRL",
                 "amount" => $amount

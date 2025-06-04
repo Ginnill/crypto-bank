@@ -49,8 +49,8 @@ class PixRecharge extends Component
         try {
             $response = Http::withOptions($this->certHeader())
                 ->asForm()->post($url, [
-                    'client_id' => config('services.onz.contas_client_id'),
-                    'client_secret' => config('services.onz.contas_secret_id'),
+                    'client_id' => config('services.onz.client_id'),
+                    'client_secret' => config('services.onz.client_secret'),
                     'grant_type' => 'client_credentials',
                     // 'scope'         => 'pix.write pix.read',
                 ])->throw()->json();

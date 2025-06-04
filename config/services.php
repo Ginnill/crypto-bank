@@ -56,6 +56,7 @@ return [
         'client_id' => env('ONZ_CLIENT_ID'),
         'client_secret' => env('ONZ_CLIENT_SECRET'),
         'pix_key' => env('ONZ_PIX_KEY'),
+        'pix_trade' => env('ONZ_PIX_TRADE'),
         'contas_client_id' => env('ONZ_CONTAS_CLIENT_ID'),
         'contas_secret_id' => env('ONZ_CONTAS_SECRET_ID'),
     ]

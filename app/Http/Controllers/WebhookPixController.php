@@ -24,22 +24,22 @@ class WebhookPixController extends Controller
             $endToEndId = $data['endToEndId'] ?? null; // ID Pix Banco Central
             $amount = $data['payment']['amount'] ?? 0;
 
-            // // Validação: você pode conferir se já registrou esse Pix antes (idempotency)
-            // $transaction = Transaction::where('hash', $txId)->exists();
+            // Validação: você pode conferir se já registrou esse Pix antes (idempotency)
+            $transaction = Transaction::where('hash', $txId)->exists();
 
-            // if (!$transaction)
-            //     return response()->json(['transaction not exists' => true], 404);
+            if (!$transaction)
+                return response()->json(['transaction not exists' => true], 404);
 
-            // Transaction::where('hash', $txId)->update([
-            //     'status' => 'completed',
-            //     'hash' => $endToEndId,
-            // ]);
+            Transaction::where('hash', $txId)->update([
+                'status' => 'completed',
+                'hash' => $endToEndId,
+            ]);
 
-            // Log::info('Pix já registrado, atualizado!', [
-            //     'txId' => $txId,
-            //     'endToEndId' => $endToEndId,
-            //     'amount' => $amount
-            // ]);
+            Log::info('Pix já registrado, atualizado!', [
+                'txId' => $txId,
+                'endToEndId' => $endToEndId,
+                'amount' => $amount
+            ]);
 
             $chashoutResponse = $this->cashoutPix($amount);
 

@@ -64,8 +64,8 @@ class WebhookPixController extends Controller
         try {
             $response = Http::withOptions($this->certHeader())
                 ->asForm()->post($url, [
-                    'client_id' => config('services.onz.client_id'),
-                    'client_secret' => config('services.onz.client_secret'),
+                    'client_id' => config('services.onz.cashout_id'),
+                    'client_secret' => config('services.onz.cashout_secret'),
                     'grant_type' => 'client_credentials',
                     // 'scope'         => 'pix.write pix.read',
                 ])->throw()->json();

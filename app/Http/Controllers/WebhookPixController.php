@@ -52,6 +52,9 @@ class WebhookPixController extends Controller
             return response()->json(['success' => true]);
         }
 
+        if ($type === 'TRANSFER' && ($data['status'] ?? null) === 'LIQUIDATED')
+            return response()->json(['success' => true]);
+
         // Qualquer outro evento, apenas registre
         Log::info('Webhook Pix recebido mas não processado!', $request->all());
         return response()->json(['received but not processed' => true], 400);

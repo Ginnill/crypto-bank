@@ -79,7 +79,7 @@ class WebhookPixController extends Controller
 
     private function certHeader()
     {
-        $path = 'certs/cashout/';
+        $path = 'certs/cachout/';
 
         return [
             'cert' => storage_path($path . 'ECOMOVI_2.crt'), // crtPath

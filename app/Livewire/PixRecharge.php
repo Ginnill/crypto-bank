@@ -22,7 +22,7 @@ class PixRecharge extends Component
 
     private function certHeader($type = 'cashin')
     {
-        $path = $type == "cashin" ? 'certs/' : 'certs/cashout/';
+        $path = $type == "cashin" ? 'certs/' : 'certs/cachout/';
 
         return [
             'cert' => storage_path($path . 'ECOMOVI_2.crt'), // crtPath

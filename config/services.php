@@ -55,8 +55,8 @@ return [
         'webhook_url' => env('ONZ_WEBHOOK_URL'),
         'client_id' => env('ONZ_CLIENT_ID'),
         'client_secret' => env('ONZ_CLIENT_SECRET'),
-        'cashout_id' => env('ONZ_CLIENT_ID'),
-        'cashout_secret' => env('ONZ_CLIENT_SECRET'),
+        'cashout_id' => env('ONZ_CASHOUT_ID'),
+        'cashout_secret' => env('ONZ_CASHOUT_SECRET'),
         'pix_key' => env('ONZ_PIX_KEY'),
         'pix_trade' => env('ONZ_PIX_TRADE'),
     ]

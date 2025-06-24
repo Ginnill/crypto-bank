@@ -150,7 +150,7 @@
             </div>
 
             {{-- Cripto Coin Balance --}}
-            <section class="w-full grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mt-5">
+            <section id="crypto-coins-home" class="w-full max-[500px]:flex scroll max-[500px]:overflow-x-auto max-[500px]:max-w-[300px] grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mt-5">
                 @php
                     $saveCrypto = [];
                 @endphp
@@ -158,10 +158,11 @@
                     @foreach ($coinBalance as $coin)
                         @if ($walletCoin['coin'] == $coin['coin'])
                             <div
-                                class="grid gap-2 border-2 border-neutral-700 hover:border-green-600/70 transition py-5 px-7 rounded-3xl">
+                                class="max-[500px]:flex-none max-[500px]:w-[190px] grid gap-2 border-2 border-neutral-700 hover:border-green-600/70 transition py-5 px-7 rounded-3xl">
                                 <h2 class="text-xl font-medium">$ {{ $coin['coin'] ?? 'N/A' }}
                                     <span class="text-[13px] italic text-neutral-500 max-sm:block">| chain:
-                                        {{ $walletCoin['network'] }}</span>
+                                        {{ $walletCoin['network'] }}
+                                    </span>
                                 </h2>
                                 <p class="text-2xl md:text-3xl lg:text-3xl font-bold">{{ $coin['balance'] ?? 0 }}</p>
                                 <p class="text-neutral-400 text-sm">={{ $coin['balance'] ?? 0 }} BRL</p>
@@ -173,10 +174,11 @@
                     @endforeach
                     @if (!in_array($walletCoin['coin'], $saveCrypto))
                         <div
-                            class="grid gap-2 border-2 border-neutral-700 hover:border-green-600/70 transition py-5 px-7 rounded-3xl">
+                            class="max-[500px]:flex-none max-[500px]:w-[190px] grid gap-2 border-2 border-neutral-700 hover:border-green-600/70 transition py-5 px-7 rounded-3xl">
                             <h2 class="text-xl font-medium">$ {{ $walletCoin['coin'] ?? 'N/A' }}
                                 <span class="text-[13px] italic text-neutral-500 max-sm:block">| chain:
-                                    {{ $walletCoin['network'] }}</span>
+                                    {{ $walletCoin['network'] }}
+                                </span>
                             </h2>
                             <p class="text-2xl md:text-3xl lg:text-3xl font-bold">0</p>
                             <p class="text-neutral-400 text-sm">=0 BRL</p>

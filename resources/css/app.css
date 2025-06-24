@@ -55,3 +55,7 @@
         @apply bg-neutral-300 text-black;
     }
 }
+
+#crypto-coins-home::-webkit-scrollbar{
+    @apply h-0 w-0;
+}

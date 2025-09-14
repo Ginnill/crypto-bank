@@ -62,7 +62,7 @@ class WebhookPixController extends Controller
 
     private function getAuth()
     {
-        $url = config('services.onz.cashout_oauth_url');;
+        $url = config('services.onz.cashout_oauth_url');
 
         try {
             $response = Http::withOptions($this->certHeader())
